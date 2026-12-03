@@ -250,7 +250,7 @@ def c07_dor_lint(ctx):
 def c08_gate_citations(ctx):
     rules = ctx.rules
     problems = []
-    for gid, g in goals_dummy(ctx) if False else ctx.goals.items():
+    for gid, g in ctx.goals.items():
         for rid in expand_gates(g.get("gates") or []):
             if not RULE_ID_RE.match(rid):
                 problems.append(f"{gid}: malformed gate {rid!r}")
@@ -258,3 +258,237 @@ def c08_gate_citations(ctx):
                 problems.append(f"{gid}: unknown gate {rid}")
     return (not problems, "; ".join(problems[:5]) if problems else
             "all cited gates exist in core/RULES.md")
+
+def c09_skill_inventory(ctx):
+    skills = {}
+    for base in ("core/skills", "phases"):
+        bpath = os.path.join(ctx.root, base)
+        if not os.path.isdir(bpath):
+            continue
+        for dirpath, _d, files in os.walk(bpath):
+            if "SKILL.md" in files:
+                name = os.path.basename(dirpath)
+                fm, _b = parse_frontmatter(open(os.path.join(dirpath, "SKILL.md"), encoding="utf-8").read())
+                skills[name] = fm.get("name")
+    problems = [f"{d}: frontmatter name {fm!r} != dir" for d, fm in skills.items() if fm != d]
+    referenced = set()
+    for g in ctx.goals.values():
+        referenced.update(g.get("skills") or [])
+    missing = referenced - set(skills)
+    if missing:
+        problems.append(f"goals reference unknown skills: {sorted(missing)}")
+    if len(skills) != 32:
+        problems.append(f"expected 32 skill dirs, found {len(skills)}")
+    return (not problems, "; ".join(problems[:5]) if problems else
+            "32 skills, frontmatter names match dirs, goal references resolve")
+
+def c10_generalization_lint(ctx):
+    leaks = []
+    for rel in rel_files(ctx.root, exts=(".md", ".py", ".js", ".yml")):
+        if rel in MARKER_WHITELIST or rel.startswith("docs" + os.sep + "sessions"):
+            continue
+        path = os.path.join(ctx.root, rel)
+        for i, line in enumerate(open(path, encoding="utf-8"), 1):
+            if AUTHOR_LINE.match(line.strip()):
+                continue
+            if rel.startswith("validators") or rel.startswith("bin"):
+                if "Salah" in line and ("OWNER_MARKERS" in line or "Author:" in line):
+                    continue
+            for marker in OWNER_MARKERS:
+                if marker in line:
+                    leaks.append(f"{rel}:{i} ({marker})")
+    return (not leaks, f"owner-marker leaks: {leaks[:5]}" if leaks else
+            "no owner markers outside LICENSE/AUTHORS/NOTICE/CHANGELOG/decision-log/headers")
+
+def c11_link_integrity(ctx):
+    broken = []
+    link_re = re.compile(r"\[[^\]]*\]\(([^)#\s]+)(?:#[^)]*)?\)")
+    for rel in rel_files(ctx.root, exts=(".md",)):
+        if rel.startswith(".github"):
+            continue
+        path = os.path.join(ctx.root, rel)
+        for m in link_re.finditer(open(path, encoding="utf-8").read()):
+            target = m.group(1)
+            if re.match(r"^[a-z]+:", target) or target.startswith("<"):
+                continue
+            if not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(path), target))):
+                broken.append(f"{rel} -> {target}")
+    return (not broken, f"broken relative links: {broken[:5]}" if broken else
+            "0 broken relative links")
+
+def c12_branch_naming(ctx):
+    problems = []
+    for gid, g in ctx.goals.items():
+        br = g.get("branch") or ""
+        if not re.match(r"^(feat|fix|chore|docs)/[a-z0-9-]+$", br):
+            problems.append(f"{gid}: bad branch {br!r}")
+        elif gid.lower().replace("_", "-") not in br:
+            problems.append(f"{gid}: branch {br!r} does not contain the goal id")
+    return (not problems, "; ".join(problems[:5]) if problems else
+            "all goal branches follow feat/<id>-<slug>")
+
+def c13_forbidden_literals(ctx):
+    hits = []
+    for rel in rel_files(ctx.root, exts=(".py", ".js")):
+        for i, line in enumerate(open(os.path.join(ctx.root, rel), encoding="utf-8"), 1):
+            for lit in FORBIDDEN:
+                if re.search(r"(?<![A-Za-z_])" + re.escape(lit), line):
+                    if "FORBIDDEN" in line or "re.escape" in line or "built by concatenation" in line:
+                        continue
+                    hits.append(f"{rel}:{i} {lit}")
+    return (not hits, f"forbidden dialog literals: {hits[:5]}" if hits else
+            "no alert/confirm/prompt calls in executable files")
+
+def c14_activation_binding(ctx):
+    problems = []
+    for gid, g in ctx.goals.items():
+        if g.get("status") in ("DONE", "VERIFYING"):
+            ev_m = re.search(r"## Evidence(.*?)(?:\n## |\Z)", g["__body"], re.S)
+            ev = ev_m.group(1).strip() if ev_m else ""
+            if not ev or not re.search(r"[A-Z]{3}-\d{2}|docs/|\.py|\.md", ev):
+                problems.append(f"{gid}: {g['status']} without gate-citing evidence")
+    return (not problems, "; ".join(problems[:5]) if problems else
+            "all DONE/VERIFYING goals carry gate-citing evidence (AUTO_ACTIVATION binding)")
+
+def c15_registry_version_sync(ctx):
+    reg = open(os.path.join(ctx.root, "docs", "goals", "REGISTRY.md"), encoding="utf-8").read()
+    missing = [gid for gid in ctx.goals if gid not in reg]
+    version = open(os.path.join(ctx.root, "VERSION"), encoding="utf-8").read().strip()
+    changelog = open(os.path.join(ctx.root, "CHANGELOG.md"), encoding="utf-8").read()
+    ver_ok = re.search(rf"^##\s+{re.escape(version)}\b", changelog, re.M) is not None
+    problems = []
+    if missing:
+        problems.append(f"REGISTRY missing goals: {missing[:3]}")
+    if not ver_ok:
+        problems.append(f"VERSION {version} has no CHANGELOG entry")
+    return (not problems, "; ".join(problems) if problems else
+            f"REGISTRY lists all {len(ctx.goals)} goals; VERSION {version} matches CHANGELOG")
+
+def c16_renderer_check(ctx):
+    proc = subprocess.run([sys.executable, os.path.join(ctx.root, "bin", "render_goal_prompt.py"),
+                           "--check"], capture_output=True, text=True)
+    last = proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else proc.stderr.strip()
+    return (proc.returncode == 0, f"renderer --check: {last}")
+
+
+CHECKS = [
+    ("01 required files", c01_required_files),
+    ("02 attribution headers", c02_attribution_headers),
+    ("03 rules catalog", c03_rules_catalog),
+    ("04 goal identity", c04_goal_identity),
+    ("05 graph integrity", c05_graph_integrity),
+    ("06 dependencies acyclic", c06_dependencies),
+    ("07 DoR lint", c07_dor_lint),
+    ("08 gate citations", c08_gate_citations),
+    ("09 skill inventory", c09_skill_inventory),
+    ("10 generalization lint", c10_generalization_lint),
+    ("11 link integrity", c11_link_integrity),
+    ("12 branch naming", c12_branch_naming),
+    ("13 forbidden literals", c13_forbidden_literals),
+    ("14 activation binding", c14_activation_binding),
+    ("15 registry/version sync", c15_registry_version_sync),
+    ("16 renderer check", c16_renderer_check),
+]
+
+
+def run(root):
+    ctx = Ctx(root)
+    passed = 0
+    for name, fn in CHECKS:
+        try:
+            ok, msg = fn(ctx)
+        except Exception as e:
+            ok, msg = False, f"check crashed: {e}"
+        print(f"{'PASS' if ok else 'FAIL'} {name} — {msg}")
+        passed += ok
+    print(f"\nvalidate: {passed}/{len(CHECKS)} PASS")
+    return passed == len(CHECKS)
+
+
+# ------------------------------------------------------------------ self-test
+def self_test():
+    src = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    failures = []
+
+    def seed_and_expect_fail(label, mutate):
+        with tempfile.TemporaryDirectory() as tmp:
+            dst = os.path.join(tmp, "repo")
+            shutil.copytree(src, dst, ignore=shutil.ignore_patterns(".git"))
+            mutate(dst)
+            ctx = Ctx(dst)
+            caught = []
+            for name, fn in CHECKS:
+                try:
+                    ok, _msg = fn(ctx)
+                except Exception:
+                    ok = False
+                if not ok:
+                    caught.append(name)
+            if caught:
+                print(f"PASS self-test: {label} caught by {caught}")
+            else:
+                print(f"FAIL self-test: {label} NOT caught")
+                failures.append(label)
+
+    # green tree must pass first
+    if not run(src):
+        print("FAIL self-test: green tree does not validate")
+        return 1
+
+    def m_header(dst):
+        p = os.path.join(dst, "core", "OWNERSHIP.md")
+        open(p, "w").write("# no header here\n")
+    seed_and_expect_fail("removed attribution header", m_header)
+
+    def m_dangling(dst):
+        p = os.path.join(dst, "docs", "goals", "tasks", "TASK-P00-001-repo-charter.md")
+        t = open(p).read()
+        open(p, "w").write(t.replace("depends_on: []", "depends_on: [TASK-P99-999-ghost]"))
+    seed_and_expect_fail("dangling depends_on", m_dangling)
+
+    def m_status(dst):
+        p = os.path.join(dst, "docs", "goals", "system", "GOAL-SYS-senior-pmt-skills.md")
+        t = open(p).read()
+        open(p, "w").write(t.replace("status: IN_PROGRESS", "status: FINISHED"))
+    seed_and_expect_fail("invalid status value", m_status)
+
+    def m_gate(dst):
+        p = os.path.join(dst, "docs", "goals", "tasks", "TASK-P00-001-repo-charter.md")
+        t = open(p).read()
+        open(p, "w").write(t.replace("gates: [DOC-01, GEN-01]", "gates: [DOC-01, ZZZ-99]"))
+    seed_and_expect_fail("unknown gate citation", m_gate)
+
+    def m_leak(dst):
+        p = os.path.join(dst, "phases", "03_implementation", "entry.md")
+        t = open(p).read()
+        open(p, "w").write(t + "\nContact " + OWNER_MARKERS[0] + " for access.\n")
+    seed_and_expect_fail("owner-marker leak in normative content", m_leak)
+
+    def m_skill(dst):
+        p = os.path.join(dst, "core", "skills", "SKILL-02", "SKILL.md")
+        os.remove(p)
+    seed_and_expect_fail("deleted skill file", m_skill)
+
+    def m_link(dst):
+        p = os.path.join(dst, "docs", "goals", "REGISTRY.md")
+        t = open(p).read()
+        open(p, "w").write(t + "\n[ghost](system/GOAL-SYS-ghost.md)\n")
+    seed_and_expect_fail("broken relative link", m_link)
+
+    if failures:
+        print(f"\nself-test: {len(failures)} seeded violation(s) NOT caught: {failures}")
+        return 1
+    print("\nself-test: all 7 seeded violation classes detected")
+    return 0
+
+
+def main(argv=None):
+    argv = argv or sys.argv[1:]
+    if "--self-test" in argv:
+        return self_test()
+    root = os.path.abspath(argv[argv.index("--root") + 1]) if "--root" in argv else ROOT
+    return 0 if run(root) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
