@@ -1,0 +1,24 @@
+# Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT,
+# Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of Senior-PMT-SKILLS
+# CI: validator must be green to merge (L5). Deferred from the automated
+# publish: the OAuth token lacks the `workflow` scope — add via the GitHub web UI
+# (or re-authorize with workflow scope). See docs/goals/EXTERNAL_DEPS.md.
+name: validate
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 16 repo checks
+        run: python3 validators/validate.py
+      - name: self-test detects seeded violations
+        run: python3 validators/validate.py --self-test
+      - name: every goal renders
+        run: python3 bin/render_goal_prompt.py --check
