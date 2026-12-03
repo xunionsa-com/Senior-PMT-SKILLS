@@ -13,7 +13,7 @@ Dogfood graph (D12): this repository building itself. Statuses are law (GEN-03):
 | GOAL-P04-testing-quality | phase | 04_testing_quality | DONE | [phases/GOAL-P04-testing-quality.md](phases/GOAL-P04-testing-quality.md) |
 | GOAL-P05-security-defense | phase | 05_security_defense | DONE | [phases/GOAL-P05-security-defense.md](phases/GOAL-P05-security-defense.md) |
 | GOAL-P06-release-deployment | phase | 06_release_deployment | DONE | [phases/GOAL-P06-release-deployment.md](phases/GOAL-P06-release-deployment.md) |
-| GOAL-P07-adoption-feedback | phase | 07_adoption_feedback | DRAFT | [phases/GOAL-P07-adoption-feedback.md](phases/GOAL-P07-adoption-feedback.md) |
+| GOAL-P07-adoption-feedback | phase | 07_adoption_feedback | IN_PROGRESS | [phases/GOAL-P07-adoption-feedback.md](phases/GOAL-P07-adoption-feedback.md) |
 | GOAL-P08-kimi-plugin-v2 | phase | 08_kimi_plugin_v2 | BLOCKED | [phases/GOAL-P08-kimi-plugin-v2.md](phases/GOAL-P08-kimi-plugin-v2.md) |
 | GOAL-P09-archive-old-repos | phase | 09_archive_old_repos | PENDING | [phases/GOAL-P09-archive-old-repos.md](phases/GOAL-P09-archive-old-repos.md) |
 | GOAL-SYS-senior-pmt-skills | system | 00_goal_definition | IN_PROGRESS | [system/GOAL-SYS-senior-pmt-skills.md](system/GOAL-SYS-senior-pmt-skills.md) |
@@ -38,17 +38,17 @@ Dogfood graph (D12): this repository building itself. Statuses are law (GEN-03):
 | TASK-P05-002-content-threat-review | task | 05_security_defense | DONE | [tasks/TASK-P05-002-content-threat-review.md](tasks/TASK-P05-002-content-threat-review.md) |
 | TASK-P06-001-github-publish | task | 06_release_deployment | DONE | [tasks/TASK-P06-001-github-publish.md](tasks/TASK-P06-001-github-publish.md) |
 | TASK-P06-002-recovery-rebuild | task | 06_release_deployment | DONE | [tasks/TASK-P06-002-recovery-rebuild.md](tasks/TASK-P06-002-recovery-rebuild.md) |
-| TASK-P06-003-ci-workflow | task | 06_release_deployment | BLOCKED-EXTERNAL | [tasks/TASK-P06-003-ci-workflow.md](tasks/TASK-P06-003-ci-workflow.md) |
+| TASK-P06-003-ci-workflow | task | 06_release_deployment | DONE | [tasks/TASK-P06-003-ci-workflow.md](tasks/TASK-P06-003-ci-workflow.md) |
 | TASK-P06-004-release-tag-v1-0-0 | task | 06_release_deployment | DONE | [tasks/TASK-P06-004-release-tag-v1-0-0.md](tasks/TASK-P06-004-release-tag-v1-0-0.md) |
 | TASK-P07-001-feedback-loop-setup | task | 07_operations_observability | DRAFT | [tasks/TASK-P07-001-feedback-loop-setup.md](tasks/TASK-P07-001-feedback-loop-setup.md) |
 
 ## Status summary
 
 - **BLOCKED:** 1
-- **BLOCKED-EXTERNAL:** 1
-- **DONE:** 29
-- **DRAFT:** 2
-- **IN_PROGRESS:** 1
+- **BLOCKED-EXTERNAL:** 0
+- **DONE:** 30
+- **DRAFT:** 1
+- **IN_PROGRESS:** 2
 - **PENDING:** 1
 
 Total: 35 goals (1 system, 10 phase, 24 task).
@@ -61,4 +61,4 @@ The local tree was lost in a sandbox storage wipe at 26/155 files published. Rec
 
 ## Publish complete (2026-12-04)
 
-Publish finished: 156/156 non-deferred files on remote; full-tree verification PASS (`/git/trees/main?recursive=1`: all remote blob SHAs == local disk); GitHub detects GPL-3.0. Remaining owner act (external): add `.github/workflows/validate.yml` via web UI (TASK-P06-003). DONE since: `v1.0.0` tag + release created 2026-12-04, tag → `81545efd` (TASK-P06-004).
+Publish finished: 156/156 non-deferred files on remote; full-tree verification PASS (`/git/trees/main?recursive=1`: all remote blob SHAs == local disk); GitHub detects GPL-3.0. All P06 children DONE: `v1.0.0` tag + release created 2026-12-04, tag → `81545efd` (TASK-P06-004); `.github/workflows/validate.yml` added via owner web UI (`fda27da5`), CI run `47208029218` green (TASK-P06-003). GOAL-P07 adoption_feedback OPENED 2026-12-04 (entry criteria met: release live + CI wired). Zero BLOCKED-EXTERNAL remaining.

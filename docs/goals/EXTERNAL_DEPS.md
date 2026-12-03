@@ -4,6 +4,6 @@
 
 | Goal | Dependency | State | Unblock path |
 |---|---|---|---|
-| TASK-P06-003-ci-workflow | GitHub OAuth token lacks `workflow` scope (push of .github/workflows/validate.yml → HTTP 403) | BLOCKED-EXTERNAL since 2026-12-02 | Owner adds the file via GitHub web UI (workflows are editable there) or re-authorizes the Kimi GitHub connection with the `workflow` scope |
+| TASK-P06-003-ci-workflow | GitHub OAuth token lacks `workflow` scope (push of .github/workflows/validate.yml → HTTP 403) | RESOLVED 2026-12-04 | Owner added the file via the GitHub web UI (`fda27da5`); CI run `47208029218` green |
 
 Policy: no workarounds for missing token scopes (SEC precedence).
