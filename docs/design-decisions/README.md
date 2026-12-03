@@ -1,8 +1,8 @@
 > Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of **Senior-PMT-SKILLS**
 
-# Design Decisions — ADR Index (D1–D28) + Launch Settings (L1–L7)
+# Design Decisions — ADR Index (D1–D29c) + Launch Settings (L1–L7)
 
-Format per amendment (META_RULES #1): context → options → decision → consequences. This index is the authoritative summary; the full rationale for D1–D25 lives in the design spec (`goal-driven-engineering-os-design-spec.md`, DRAFT v4).
+Format per amendment (META_RULES #1): context → options → decision → consequences. This index is the authoritative summary; the full rationale lives in the design spec (`goal-driven-engineering-os-design-spec.md`, DRAFT v4 consolidated 2026-12-04, D1–D29c).
 
 ## Decisions
 
@@ -26,6 +26,9 @@ Format per amendment (META_RULES #1): context → options → decision → conse
 | D26 | The *Senior-PMT-SKILLS* Kimi project is the permanent working studio; the GitHub repo is the canonical public store; the canonical local path `/mnt/agents/output/Senior-PMT-SKILLS/` never moves. **Incident amendment (2026-12-03):** after the sandbox wipe, GitHub is the persistence guarantee — push early, push small; local state is a cache. | accepted |
 | D27 | Versioning workstream: every change ships per `core/META_RULES.md` (VERSION bump + CHANGELOG entry in the same commit); releases tagged vMAJOR.MINOR.PATCH (VCS-05). Roadmap: v1.0.0 (initial publish) → v1.1.0 (post-publish hardening + deferred workflow file) → v2.0.0 (Kimi plugin, D6) → further per need. | accepted |
 | D28 | All future work happens in sessions inside the Kimi project; every session starts by reading project memory + `session_track.md` and continues the current phase. | accepted |
+| D29 | Kimi host-ops adapter: a generalized Kimi host-operations card lands at `adapters/hosts/kimi/KIMI_HOST_OPS.md` after the `v1.0.0` tag exists (own commit, so the tag stays a pure 1.0.0 tree). Paste-ready export outside the repo (`kimi-host-ops-rules.md`); if wiped, regenerate from this record. | accepted — gated on v1.0.0 tag |
+| D29b | `.agent` rebuild strategy: skip the legacy three-repo rebuild (upstream gaps; predecessors slated for archival per D1/L6); post-v1.0.0, recreate `/home/kimi/.agent` by cloning this repo incl. the host-ops adapter. `/home/kimi` is non-persistent — GitHub is canonical; until then the `senior-dev-stack` plugin v1.0.0 is the durable carrier. | accepted |
+| D29c | Pointer pattern: host-ops rules seeded as an ephemeral cache at `/home/kimi/.agent/hosts/kimi/KIMI_HOST_OPS.md` (OPS-K1..K8 + compact fallback); project instructions reference them via a ~591-char pointer (read-and-apply at session start; wipe fallback = this record / GitHub). | accepted — validated by re-wipe 2026-12-04 |
 
 ## Launch settings
 
@@ -42,3 +45,5 @@ Format per amendment (META_RULES #1): context → options → decision → conse
 ## Incident record — 2026-12-03 storage wipe
 
 The local tree was lost at 26/155 files published (last commit `cb57778b`). Recovery (TASK-P06-002): the 26 remote files were re-seeded byte-exact from GitHub; the remaining tree was regenerated from the three source repos plus this decision record (SKILL-01 regeneration verified byte-exact against the surviving remote file). Pre-incident raw session outputs are not recoverable and are not reconstructed as if they existed (GEN-03).
+
+Follow-up (2026-12-04): the out-of-repo host-ops cache (`/home/kimi/.agent`, D29c) and the paste-ready export (D29) were wiped a second time and regenerated from this decision record — confirming the pointer pattern: canonical content lives in GitHub + project memory, local disk is a cache.

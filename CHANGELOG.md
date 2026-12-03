@@ -2,6 +2,15 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## 1.0.1 — 2026-12-04
+
+Patch (decision-record clarification, no rule or gate changes):
+- ADR index extended to D1–D29c: D29 (Kimi host-ops adapter, commit gated on the
+  v1.0.0 tag), D29b (.agent rebuild strategy), D29c (pointer pattern for host-ops rules).
+- Incident record: second local wipe of out-of-repo caches; regenerated per D29/D29c.
+- Publish state recorded: main at 31 commits, tip 81545efd, 156/156 files full-tree
+  verified; v1.0.0 tag/release remains an owner web-UI act targeting 81545efd.
+
 ## 1.0.0 — 2026-12-02
 
 Initial release. Consolidates and supersedes three earlier repos (archived):

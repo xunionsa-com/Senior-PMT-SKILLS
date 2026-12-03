@@ -67,3 +67,14 @@ GitHub main (tarball), run the validator, continue from session_track.md.
 - Next phase: P07 adoption_feedback (DRAFT). Standing: plugin v2.0.0 HOLD (D6); old-repo archive NOT authorized (L6).
 - Env notes: `sha1sum` NOT installed — use `python3 -c "import hashlib;…"`. IPython tool runs UNPRIVILEGED (cannot write root-owned /mnt/agents/work files) — update progress JSON via `shell` python3. GitHub MCP push_files is the push path (git push has no creds; clone fails on HTTP/2 — tarballs via codeload + curl --http1.1 work for reads).
 - Lesson: avoid staging loops — read fresh, print in ≤9500-char chunks only if needed for transcription, push immediately, verify, record. And: never push partial content — a truncated push needs an immediate corrective commit + re-verification (batch 20 incident).
+
+---
+
+## LATEST STATE — 2026-12-04 (post-publish session: decision record D29 family)
+
+- **Design spec:** DRAFT v4 consolidated at `/mnt/agents/output/goal-driven-engineering-os-design-spec.md` — now covers D1–D29c + publish-complete outcome (§10) + open items (§14).
+- **Decision log mirrored:** `docs/design-decisions/README.md` extended with D29 / D29b / D29c rows + second-wipe follow-up note; VERSION 1.0.0 → **1.0.1** (patch — decision-record clarification, META_RULES #3) + CHANGELOG 1.0.1 entry, same commit (D27). Validator 16/16 PASS before push.
+- **D29 adapter commit SKIPPED:** remote has NO tags (`list_tags` → `[]`) — v1.0.0 tag not yet created by owner; `adapters/hosts/kimi/KIMI_HOST_OPS.md` commit remains gated on the tag (D29).
+- **Wipe recovery (D29/D29c):** `/home/kimi/.agent` and `/mnt/agents/output/kimi-host-ops-rules.md` were wiped again; both regenerated from the decision record this session.
+- **P07 adoption_feedback: NOT opened (GEN-03).** Entry criteria (`phases/07_*/entry.md`): "Release live" ✓ (publish complete) but "Observability stack wired (LOG-01..04)" ✗ — CI validator deferred (TASK-P06-003 BLOCKED-EXTERNAL). GOAL-P07 stays DRAFT until the workflow file lands.
+- **OWNER ACTS (updated):** (1) add `.github/workflows/validate.yml` via web UI; (2) create `v1.0.0` tag/release via web UI — **target commit `81545efd`** (publish-complete tree, VERSION=1.0.0); main tip now carries 1.0.1 decision-record changes. After the tag exists, the D29 host-ops adapter commit unblocks.
