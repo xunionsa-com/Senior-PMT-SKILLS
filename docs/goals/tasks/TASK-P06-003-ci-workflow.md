@@ -6,7 +6,7 @@ name: ci-workflow
 level: task
 parent: GOAL-P06-release-deployment
 phase: 06_release_deployment
-status: BLOCKED-EXTERNAL
+status: DONE
 classification: HIGH
 depends_on: [TASK-P06-001-github-publish]
 skills: []
@@ -50,4 +50,5 @@ Dogfood graph: this repository building itself (D12). Constraints: ENTRY.md proh
 
 ## Evidence
 
-- 403 evidence recorded in session files; owner action tracked in docs/goals/EXTERNAL_DEPS.md
+- DONE 2026-12-04 (owner act, GitHub web UI): `.github/workflows/validate.yml` committed directly to `main` (`fda27da5`, "ci: add validator workflow (L5)"); remote blob `805e3536d76fc7d467008b102816a0999ba4e9f3` == local (922 B, byte-identical). CI run `47208029218` on push to main: **completed / success** — steps "16 repo checks", "self-test detects seeded violations", "every goal renders" all success (VCS-02). Acceptance note: the criterion read "CI green on a test PR"; the owner committed directly to `main`, so the push-triggered run on `main` serves as the acceptance run — same workflow, same gates, green within 1 day.
+- Prior state: 403 evidence recorded in session files; owner action tracked in docs/goals/EXTERNAL_DEPS.md (now RESOLVED).

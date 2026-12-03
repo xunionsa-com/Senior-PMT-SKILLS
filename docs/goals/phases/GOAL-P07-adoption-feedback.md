@@ -6,7 +6,7 @@ name: adoption-feedback
 level: phase
 parent: GOAL-SYS-senior-pmt-skills
 phase: 07_adoption_feedback
-status: DRAFT
+status: IN_PROGRESS
 classification: HIGH
 depends_on: []
 skills: []
@@ -57,3 +57,4 @@ Dogfood graph: this repository building itself (D12). Constraints: ENTRY.md proh
 
 - Phase gate checklist in session file
 - In progress — see session_track.md
+- OPENED 2026-12-04 (DRAFT → IN_PROGRESS, initial activation): both entry criteria in `phases/07_*/entry.md` now hold — "Release live": v1.0.0 tagged + released (`81545efd`) and repo public; "Observability stack wired (LOG-01..04)": `.github/workflows/validate.yml` on `main` + CI run `47208029218` green (TASK-P06-003 DONE). Progress reporting continues per AUD-04.
