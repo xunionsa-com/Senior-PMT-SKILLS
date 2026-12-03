@@ -697,7 +697,7 @@ QUALITY VALIDATION:
 ├── Are requirements unambiguous?
 ├── Are requirements testable?
 ├── Are priorities clear?
-├── Dependencies identified?
+├── Are dependencies identified?
 ├── Are constraints documented?
 └── Is scope clearly defined?
 ```
