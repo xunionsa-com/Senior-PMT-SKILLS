@@ -2,6 +2,16 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## 1.1.0 — 2026-12-04
+
+Minor (first post-release increment on the v1.1.0 hardening track):
+- Adds the Kimi host-operations adapter `adapters/hosts/kimi/KIMI_HOST_OPS.md` (D29):
+  OPS-K1..K8 operational discipline + paste-ready pointer block; index row in
+  `adapters/hosts/README.md` (D24 verified-convention policy).
+- TASK-P06-004 DONE: owner published release v1.0.0, tag → 81545efd (VCS-05, DOC-06).
+- Remaining on this track: CI workflow file via owner web UI (TASK-P06-003), then
+  P07 adoption-feedback opens per its entry criteria.
+
 ## 1.0.1 — 2026-12-04
 
 Patch (decision-record clarification, no rule or gate changes):

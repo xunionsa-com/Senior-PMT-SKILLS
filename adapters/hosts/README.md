@@ -26,6 +26,7 @@ is valid.
 | AGENTS.md-compatible hosts | `../../AGENTS.md` | repo-root `AGENTS.md` auto-read |
 | Claude Code | `../../CLAUDE.md` | repo-root `CLAUDE.md` auto-read |
 | Gemini CLI / Code Assist | `../../GEMINI.md` | repo-root `GEMINI.md` auto-read |
+| Kimi (chat projects / CLI) | `kimi/KIMI_HOST_OPS.md` | project-instructions pointer + ephemeral host-side cache (D29/D29c) |
 
 ## Hosts covered transitively
 
