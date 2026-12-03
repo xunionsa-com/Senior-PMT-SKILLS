@@ -1,0 +1,44 @@
+> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of **Senior-PMT-SKILLS**
+
+# Design Decisions — ADR Index (D1–D28) + Launch Settings (L1–L7)
+
+Format per amendment (META_RULES #1): context → options → decision → consequences. This index is the authoritative summary; the full rationale for D1–D25 lives in the design spec (`goal-driven-engineering-os-design-spec.md`, DRAFT v4).
+
+## Decisions
+
+| ID | Decision | Status |
+|----|----------|--------|
+| D1 | New universal repo replaces the three predecessor repos (senior-implementation-rules, pro-skills, delegate-skills); predecessors archived after transition (L6). | accepted |
+| D2 | Three-tier architecture: universal `core/` + phase colocation under `phases/NN_*/`; cite-don't-copy between layers. | accepted |
+| D3 | Universal, model-agnostic content; host binding only via adapters/convention files/exports. | accepted |
+| D5 | Repository name: **Senior-PMT-SKILLS** (PMT expansion left unconfirmed). | accepted |
+| D6 | Kimi plugin `senior-dev-stack` rebuilt from this repo as v2.0.0 — final step, requires a separate explicit go. | accepted — HOLD |
+| D7 | Build freeze governed content changes during spec finalization (lifted 2026-12-03). | accepted — lifted |
+| D8–D12 | Goal model: 3-level graph (system → phase → task), prompt-package goals, classification-scaled gates, failure semantics (max 2 retries then human), dogfooding — this repo's own graph is the worked example. | accepted |
+| D13–D17 | Goal ↔ branch ↔ PR traceability; ownership/write-set collision detection before parallel fan-out; estimation with actuals; self-metrics + retros; methodology versioning with re-lint of changed gates. | accepted |
+| D18–D19 | Implicit activation: 4-layer binding (constitutional → always-on delegates → context trigger map → explicit skills), no opt-out, validator-enforced; executor provenance recorded in evidence. | accepted |
+| D20 | The agent creates and pushes the repo via the owner's GitHub account (xunionsa-com) after showing content. | accepted |
+| D21 | Public repo, GPL-3.0 license. | accepted |
+| D22 | Compliance dimension: `core/COMPLIANCE_MATRIX.md`, DPIA gate on `touches_pii`, evidence provenance. | accepted |
+| D23 | Generalized for public use: no owner-specific markers in normative content, no assumed environment; enforced by the validator generalization lint. | accepted |
+| D24 | All-AI-model distribution as an honest 3-tier matrix: native convention files (AGENTS.md/CLAUDE.md/GEMINI.md), verified shims (`adapters/hosts/`), paste-bundle exports (`exports/`), plus the Kimi plugin (D6). Hosts without conventions are covered transitively or by exports — never by invented integrations. | accepted |
+| D25 | Ownership block: Eng. Salah Alssayani, Taizz University — Alsaeed Faculty of Engineering & IT, Yemen. GPL-3.0. Attribution only in LICENSE / AUTHORS / NOTICE / file headers. | accepted |
+| D26 | The *Senior-PMT-SKILLS* Kimi project is the permanent working studio; the GitHub repo is the canonical public store; the canonical local path `/mnt/agents/output/Senior-PMT-SKILLS/` never moves. **Incident amendment (2026-12-03):** after the sandbox wipe, GitHub is the persistence guarantee — push early, push small; local state is a cache. | accepted |
+| D27 | Versioning workstream: every change ships per `core/META_RULES.md` (VERSION bump + CHANGELOG entry in the same commit); releases tagged vMAJOR.MINOR.PATCH (VCS-05). Roadmap: v1.0.0 (initial publish) → v1.1.0 (post-publish hardening + deferred workflow file) → v2.0.0 (Kimi plugin, D6) → further per need. | accepted |
+| D28 | All future work happens in sessions inside the Kimi project; every session starts by reading project memory + `session_track.md` and continues the current phase. | accepted |
+
+## Launch settings
+
+| ID | Setting |
+|----|---------|
+| L1 | Attribution header on every file |
+| L2 | READMEs in EN + AR |
+| L3 | HUMAN_ACTS registry: 5 categories of never-delegated acts |
+| L4 | Initial release v1.0.0 |
+| L5 | GitHub Actions validator CI (file authored; push deferred — token lacks `workflow` scope, see `docs/goals/EXTERNAL_DEPS.md`) |
+| L6 | Archive the 3 old repos after plugin v2.0.0 (human act) |
+| L7 | Solo-optimized, team-ready |
+
+## Incident record — 2026-12-03 storage wipe
+
+The local tree was lost at 26/155 files published (last commit `cb57778b`). Recovery (TASK-P06-002): the 26 remote files were re-seeded byte-exact from GitHub; the remaining tree was regenerated from the three source repos plus this decision record (SKILL-01 regeneration verified byte-exact against the surviving remote file). Pre-incident raw session outputs are not recoverable and are not reconstructed as if they existed (GEN-03).
