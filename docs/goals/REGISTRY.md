@@ -12,7 +12,7 @@ Dogfood graph (D12): this repository building itself. Statuses are law (GEN-03):
 | GOAL-P03-implementation | phase | 03_implementation | DONE | [phases/GOAL-P03-implementation.md](phases/GOAL-P03-implementation.md) |
 | GOAL-P04-testing-quality | phase | 04_testing_quality | DONE | [phases/GOAL-P04-testing-quality.md](phases/GOAL-P04-testing-quality.md) |
 | GOAL-P05-security-defense | phase | 05_security_defense | DONE | [phases/GOAL-P05-security-defense.md](phases/GOAL-P05-security-defense.md) |
-| GOAL-P06-release-deployment | phase | 06_release_deployment | IN_PROGRESS | [phases/GOAL-P06-release-deployment.md](phases/GOAL-P06-release-deployment.md) |
+| GOAL-P06-release-deployment | phase | 06_release_deployment | DONE | [phases/GOAL-P06-release-deployment.md](phases/GOAL-P06-release-deployment.md) |
 | GOAL-P07-adoption-feedback | phase | 07_adoption_feedback | DRAFT | [phases/GOAL-P07-adoption-feedback.md](phases/GOAL-P07-adoption-feedback.md) |
 | GOAL-P08-kimi-plugin-v2 | phase | 08_kimi_plugin_v2 | BLOCKED | [phases/GOAL-P08-kimi-plugin-v2.md](phases/GOAL-P08-kimi-plugin-v2.md) |
 | GOAL-P09-archive-old-repos | phase | 09_archive_old_repos | PENDING | [phases/GOAL-P09-archive-old-repos.md](phases/GOAL-P09-archive-old-repos.md) |
@@ -36,20 +36,20 @@ Dogfood graph (D12): this repository building itself. Statuses are law (GEN-03):
 | TASK-P04-003-generalization-lint-audit | task | 04_testing_quality | DONE | [tasks/TASK-P04-003-generalization-lint-audit.md](tasks/TASK-P04-003-generalization-lint-audit.md) |
 | TASK-P05-001-secret-scan | task | 05_security_defense | DONE | [tasks/TASK-P05-001-secret-scan.md](tasks/TASK-P05-001-secret-scan.md) |
 | TASK-P05-002-content-threat-review | task | 05_security_defense | DONE | [tasks/TASK-P05-002-content-threat-review.md](tasks/TASK-P05-002-content-threat-review.md) |
-| TASK-P06-001-github-publish | task | 06_release_deployment | IN_PROGRESS | [tasks/TASK-P06-001-github-publish.md](tasks/TASK-P06-001-github-publish.md) |
-| TASK-P06-002-recovery-rebuild | task | 06_release_deployment | IN_PROGRESS | [tasks/TASK-P06-002-recovery-rebuild.md](tasks/TASK-P06-002-recovery-rebuild.md) |
+| TASK-P06-001-github-publish | task | 06_release_deployment | DONE | [tasks/TASK-P06-001-github-publish.md](tasks/TASK-P06-001-github-publish.md) |
+| TASK-P06-002-recovery-rebuild | task | 06_release_deployment | DONE | [tasks/TASK-P06-002-recovery-rebuild.md](tasks/TASK-P06-002-recovery-rebuild.md) |
 | TASK-P06-003-ci-workflow | task | 06_release_deployment | BLOCKED-EXTERNAL | [tasks/TASK-P06-003-ci-workflow.md](tasks/TASK-P06-003-ci-workflow.md) |
-| TASK-P06-004-release-tag-v1-0-0 | task | 06_release_deployment | PENDING | [tasks/TASK-P06-004-release-tag-v1-0-0.md](tasks/TASK-P06-004-release-tag-v1-0-0.md) |
+| TASK-P06-004-release-tag-v1-0-0 | task | 06_release_deployment | BLOCKED-EXTERNAL | [tasks/TASK-P06-004-release-tag-v1-0-0.md](tasks/TASK-P06-004-release-tag-v1-0-0.md) |
 | TASK-P07-001-feedback-loop-setup | task | 07_operations_observability | DRAFT | [tasks/TASK-P07-001-feedback-loop-setup.md](tasks/TASK-P07-001-feedback-loop-setup.md) |
 
 ## Status summary
 
 - **BLOCKED:** 1
-- **BLOCKED-EXTERNAL:** 1
-- **DONE:** 25
+- **BLOCKED-EXTERNAL:** 2
+- **DONE:** 28
 - **DRAFT:** 2
-- **IN_PROGRESS:** 4
-- **PENDING:** 2
+- **IN_PROGRESS:** 1
+- **PENDING:** 1
 
 Total: 35 goals (1 system, 10 phase, 24 task).
 
@@ -58,3 +58,7 @@ Skill locations: `core/skills/` (cross-phase) + `phases/NN_*/skills/` (colocated
 ## Incident note (2026-12-03)
 
 The local tree was lost in a sandbox storage wipe at 26/155 files published. Recovery (TASK-P06-002) re-seeded the 26 remote files byte-exact and regenerated the rest from the source repos + decision record; raw pre-incident outputs are not recoverable (GEN-03: recorded, not reconstructed as if they existed).
+
+## Publish complete (2026-12-04)
+
+Publish finished: 156/156 non-deferred files on remote; full-tree verification PASS (`/git/trees/main?recursive=1`: all remote blob SHAs == local disk); GitHub detects GPL-3.0. Remaining owner acts (external): add `.github/workflows/validate.yml` via web UI (TASK-P06-003); create the `v1.0.0` tag + release via web UI (TASK-P06-004).
