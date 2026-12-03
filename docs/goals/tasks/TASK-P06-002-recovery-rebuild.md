@@ -6,7 +6,7 @@ name: recovery-rebuild
 level: task
 parent: GOAL-P06-release-deployment
 phase: 06_release_deployment
-status: IN_PROGRESS
+status: DONE
 classification: HIGH
 depends_on: [TASK-P06-001-github-publish]
 skills: []
@@ -59,4 +59,6 @@ Dogfood graph: this repository building itself (D12). Constraints: ENTRY.md proh
 
 ## Evidence
 
-- this session's raw outputs (recovery session file)
+- Recovery session log: docs/sessions/2026-12-03-recovery-session.md (GEN-03)
+- Validator 16/16 PASS + self-test (all 7 seeded violation classes detected) re-run 2026-12-04 before every push batch (SES-05)
+- 0 of the 26 surviving files modified by the rebuild: full-tree verification 2026-12-04 shows all 156 remote blob SHAs == local disk, the 26 re-seeded files included

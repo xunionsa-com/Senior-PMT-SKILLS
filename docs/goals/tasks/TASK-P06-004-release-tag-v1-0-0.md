@@ -6,7 +6,7 @@ name: release-tag-v1-0-0
 level: task
 parent: GOAL-P06-release-deployment
 phase: 06_release_deployment
-status: PENDING
+status: BLOCKED-EXTERNAL
 classification: HIGH
 depends_on: [TASK-P06-001-github-publish]
 skills: []
@@ -51,4 +51,6 @@ Dogfood graph: this repository building itself (D12). Constraints: ENTRY.md proh
 
 ## Evidence
 
-- In progress — see session_track.md and the recovery session file
+- BLOCKED-EXTERNAL 2026-12-04: the agent's GitHub MCP surface exposes no tag/release creation (`push_files` commits file blobs; `create_branch` is refs/heads-only); the sandbox has no `gh` CLI and no API credentials (git push uncredentialed). No workaround attempted (same discipline as TASK-P06-003).
+- Owner act (~1 min, GitHub web UI): Releases → Draft a new release → Choose a tag → create `v1.0.0` on `main` → notes citing the 1.0.0 CHANGELOG entry → Publish (VCS-05, DOC-06)
+- Tag naming: `v` + VERSION content, per core/META_RULES.md (tags vX.Y.Z)

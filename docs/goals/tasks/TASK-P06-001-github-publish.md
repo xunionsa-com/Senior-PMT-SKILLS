@@ -6,7 +6,7 @@ name: github-publish
 level: task
 parent: GOAL-P06-release-deployment
 phase: 06_release_deployment
-status: IN_PROGRESS
+status: DONE
 classification: HIGH
 depends_on: [TASK-P04-003-generalization-lint-audit, TASK-P05-002-content-threat-review]
 skills: []
@@ -55,5 +55,6 @@ Dogfood graph: this repository building itself (D12). Constraints: ENTRY.md proh
 
 ## Evidence
 
-- 26 files pushed through cb57778b (verified via GitHub MCP 2026-12-03)
-- remainder lost locally in the wipe; see TASK-P06-002
+- 156/156 non-deferred files on remote (26 pre-incident + 130 recovery), 30 commits through `3919989c` before the status commit; every one of the 20 batches verified per-file with blob-SHA SUMMARY N/N MATCH (VCS-03)
+- Full-tree verification 2026-12-04 (`GET /git/trees/main?recursive=1`, truncated=false): all 156 remote blob SHAs == local disk; only local-only file is the deferred `.github/workflows/validate.yml` (DOD-09)
+- GitHub API reports `license.key = gpl-3.0` (GNU General Public License v3.0)

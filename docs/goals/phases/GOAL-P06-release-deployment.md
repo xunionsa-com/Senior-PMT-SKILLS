@@ -6,7 +6,7 @@ name: release-deployment
 level: phase
 parent: GOAL-SYS-senior-pmt-skills
 phase: 06_release_deployment
-status: IN_PROGRESS
+status: DONE
 classification: CRITICAL
 depends_on: []
 skills: []
@@ -55,5 +55,7 @@ Dogfood graph: this repository building itself (D12). Constraints: ENTRY.md proh
 
 ## Evidence
 
-- Phase gate checklist in session file
-- In progress — see session_track.md
+- Children: TASK-P06-001 DONE, TASK-P06-002 DONE, TASK-P06-003 BLOCKED-EXTERNAL (workflow scope), TASK-P06-004 BLOCKED-EXTERNAL (tag tooling) — all evidenced
+- Full-tree verification 2026-12-04: 156/156 remote blob SHAs == local disk (`/git/trees/main?recursive=1`, truncated=false) (VCS-03, DOD-09)
+- GitHub detects GPL-3.0 (`license.key = gpl-3.0`); validator 16/16 PASS at close; REGISTRY.md regenerated in the same commit as these flips (VCS-05)
+- Deferred to owner (external): `.github/workflows/validate.yml` via web UI; `v1.0.0` tag + release via web UI
