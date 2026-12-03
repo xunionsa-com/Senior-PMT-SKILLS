@@ -39,14 +39,14 @@ Dogfood graph (D12): this repository building itself. Statuses are law (GEN-03):
 | TASK-P06-001-github-publish | task | 06_release_deployment | DONE | [tasks/TASK-P06-001-github-publish.md](tasks/TASK-P06-001-github-publish.md) |
 | TASK-P06-002-recovery-rebuild | task | 06_release_deployment | DONE | [tasks/TASK-P06-002-recovery-rebuild.md](tasks/TASK-P06-002-recovery-rebuild.md) |
 | TASK-P06-003-ci-workflow | task | 06_release_deployment | BLOCKED-EXTERNAL | [tasks/TASK-P06-003-ci-workflow.md](tasks/TASK-P06-003-ci-workflow.md) |
-| TASK-P06-004-release-tag-v1-0-0 | task | 06_release_deployment | BLOCKED-EXTERNAL | [tasks/TASK-P06-004-release-tag-v1-0-0.md](tasks/TASK-P06-004-release-tag-v1-0-0.md) |
+| TASK-P06-004-release-tag-v1-0-0 | task | 06_release_deployment | DONE | [tasks/TASK-P06-004-release-tag-v1-0-0.md](tasks/TASK-P06-004-release-tag-v1-0-0.md) |
 | TASK-P07-001-feedback-loop-setup | task | 07_operations_observability | DRAFT | [tasks/TASK-P07-001-feedback-loop-setup.md](tasks/TASK-P07-001-feedback-loop-setup.md) |
 
 ## Status summary
 
 - **BLOCKED:** 1
-- **BLOCKED-EXTERNAL:** 2
-- **DONE:** 28
+- **BLOCKED-EXTERNAL:** 1
+- **DONE:** 29
 - **DRAFT:** 2
 - **IN_PROGRESS:** 1
 - **PENDING:** 1
@@ -61,4 +61,4 @@ The local tree was lost in a sandbox storage wipe at 26/155 files published. Rec
 
 ## Publish complete (2026-12-04)
 
-Publish finished: 156/156 non-deferred files on remote; full-tree verification PASS (`/git/trees/main?recursive=1`: all remote blob SHAs == local disk); GitHub detects GPL-3.0. Remaining owner acts (external): add `.github/workflows/validate.yml` via web UI (TASK-P06-003); create the `v1.0.0` tag + release via web UI (TASK-P06-004).
+Publish finished: 156/156 non-deferred files on remote; full-tree verification PASS (`/git/trees/main?recursive=1`: all remote blob SHAs == local disk); GitHub detects GPL-3.0. Remaining owner act (external): add `.github/workflows/validate.yml` via web UI (TASK-P06-003). DONE since: `v1.0.0` tag + release created 2026-12-04, tag → `81545efd` (TASK-P06-004).
