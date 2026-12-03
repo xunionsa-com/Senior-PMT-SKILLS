@@ -19,7 +19,7 @@
 | TASK-P06-001-github-publish | DONE | 156/156 non-deferred files on remote; full-tree verification PASS |
 | TASK-P06-002-recovery-rebuild | DONE | tree regenerated; validator 16/16; 26 survivors byte-exact |
 | TASK-P06-003-ci-workflow | BLOCKED-EXTERNAL | token lacks `workflow` scope; owner adds via GitHub web UI — file ready at `.github/workflows/validate.yml` (excluded from pushes) |
-| TASK-P06-004-release-tag-v1.0.0 | BLOCKED-EXTERNAL | no tag/release tool in agent surface; owner creates `v1.0.0` release on `main` via GitHub web UI |
+| TASK-P06-004-release-tag-v1.0.0 | DONE | owner published release v1.0.0 via web UI 2026-12-04; tag → `81545efd` verified via list_tags (VCS-05, DOC-06) |
 
 ## Push machinery
 
@@ -78,3 +78,13 @@ GitHub main (tarball), run the validator, continue from session_track.md.
 - **Wipe recovery (D29/D29c):** `/home/kimi/.agent` and `/mnt/agents/output/kimi-host-ops-rules.md` were wiped again; both regenerated from the decision record this session.
 - **P07 adoption_feedback: NOT opened (GEN-03).** Entry criteria (`phases/07_*/entry.md`): "Release live" ✓ (publish complete) but "Observability stack wired (LOG-01..04)" ✗ — CI validator deferred (TASK-P06-003 BLOCKED-EXTERNAL). GOAL-P07 stays DRAFT until the workflow file lands.
 - **OWNER ACTS (updated):** (1) add `.github/workflows/validate.yml` via web UI; (2) create `v1.0.0` tag/release via web UI — **target commit `81545efd`** (publish-complete tree, VERSION=1.0.0); main tip now carries 1.0.1 decision-record changes. After the tag exists, the D29 host-ops adapter commit unblocks.
+
+---
+
+## LATEST STATE — 2026-12-04 (v1.0.0 tagged; D29 adapter landed; 1.1.0)
+
+- **TASK-P06-004 DONE:** owner published release "v1.0.0 — Initial release"; tag `v1.0.0` → `81545efd8dfb2f4c591d78c8e512587d0ee4588e` verified via list_tags (VCS-05, DOC-06). REGISTRY: DONE 29 / BLOCKED-EXTERNAL 1.
+- **D29 adapter committed:** `adapters/hosts/kimi/KIMI_HOST_OPS.md` (generalized OPS-K1..K8 + pointer block) + index row in `adapters/hosts/README.md` — gate lifted by the tag existing.
+- **VERSION 1.0.1 → 1.1.0** + CHANGELOG 1.1.0 entry, same commit (D27; minor — new adapter on the v1.1.0 hardening track). Validator 16/16 PASS before push.
+- **Still external:** `.github/workflows/validate.yml` via owner web UI (TASK-P06-003). Once it lands and the Actions run is green: open GOAL-P07 (entry criteria then fully met) — status flip + REGISTRY regen, own commit.
+- Standing holds: plugin v2.0.0 HOLD (D6); old-repo archiving NOT authorized (L6).
