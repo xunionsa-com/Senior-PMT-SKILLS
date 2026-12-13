@@ -38,3 +38,15 @@ a rule without a verification command is a wish.
 | AUD | <!-- audit artifacts and where they live --> |
 | COM | <!-- compliance regimes your system declares (see core/COMPLIANCE_MATRIX.md) --> |
 | ADP | <!-- host adapter notes, if any --> |
+
+## Performance budgets (DOD-07 defaults)
+
+Defaults restored from the predecessor ADMR `core/01_definition_of_done.md`. A project may
+tighten these in its own adapter. It must not loosen them without the user's approval
+(see CORE-09 §9.4 in the predecessor).
+
+- API reads: p95 ≤ 500 ms
+- API writes: p95 ≤ 800 ms
+- Page interactive: ≤ 3 s on throttled 4G
+- Time to first byte: ≤ 600 ms
+- Frontend bundle: first load ≤ 250 KB gzipped (web) unless justified

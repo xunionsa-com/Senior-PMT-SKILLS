@@ -30,3 +30,18 @@ file is Senior-PMT-SKILLS' own adapter and only describes this repo.
 
 Drop additional checks into your own repo's validator fork — see `validators/validate.py`
 (`CHECKS` list). Keep the 16 canonical checks intact so cross-repo results stay comparable.
+
+## Performance budgets (DOD-07 defaults)
+
+Defaults restored from the predecessor ADMR `core/01_definition_of_done.md`. A project may
+tighten these in its own adapter. It must not loosen them without the user's approval
+(see CORE-09 §9.4 in the predecessor).
+
+- API reads: p95 ≤ 500 ms
+- API writes: p95 ≤ 800 ms
+- Page interactive: ≤ 3 s on throttled 4G
+- Time to first byte: ≤ 600 ms
+- Frontend bundle: first load ≤ 250 KB gzipped (web) unless justified
+
+This repository ships Markdown and stdlib Python tools only, so these budgets do not measure its own code.
+They apply to any product that adopts the methodology.

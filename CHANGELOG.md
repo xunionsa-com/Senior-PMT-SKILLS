@@ -2,6 +2,19 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## 1.2.0 — 2026-12-13
+
+Minor (new templates and restored procedures; no rule IDs added or removed):
+- Restores the DOD-07 performance budget defaults to `adapters/RULES_HINTS.template.md` and `RULES_HINTS.md`.
+- New templates: `core/templates/TEMPLATE_completion_report.md` (gate table G1–G9, status vocabulary),
+  `core/templates/TEMPLATE_clarification_question.md` (COM-01 format), `core/templates/TEMPLATE_phase_artifact_index.md`
+  (canonical 16 artifacts), `phases/02_architecture_design/templates/` (spec artifact, behavioral models, architecture delta),
+  `phases/01_analysis_requirements/templates/TEMPLATE_nfr_qa.md`, `phases/05_security_defense/templates/TEMPLATE_security_baseline.md`,
+  `phases/03_implementation/templates/TEMPLATE_data_api_checklist.md`.
+- Adds a generated skill index to `docs/goals/REGISTRY.md` (ENTRY §9 pointed there but it was empty).
+- Corrects the overstated validator-14 claim in `core/AUTO_ACTIVATION.md`.
+- ADR D30 records the restore and lists open owner decisions (license, byline, activation routers, standards currency, installer, IDE shims).
+
 ## 1.1.1 — 2026-12-13
 
 Patch (validator fixes, no rule or gate changes):
