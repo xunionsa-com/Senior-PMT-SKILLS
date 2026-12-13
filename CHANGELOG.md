@@ -2,6 +2,13 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## 2.4.1 — 2026-12-13
+
+Patch (corrections from re-verification; no rule or gate changed):
+- Host note corrected: Cursor and Windsurf are not confirmed to read AGENTS.md (earlier claim withdrawn); Copilot reads AGENTS.md on some surfaces only (`adapters/hosts/README.md`, D42).
+- WCAG current Recommendation recorded as 12 December 2024 (D42). Level AA wording not yet read verbatim.
+- OWASP Top 10:2025 category names confirmed against the official page (D42).
+
 ## 2.4.0 — 2026-12-13
 
 Minor (content removal, verification method, and one verified rename):
