@@ -2,6 +2,11 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## 2.4.2 — 2026-12-13
+
+Patch (verification record only):
+- D42 updated: WCAG 2.2 Level AA wording confirmed verbatim from the W3C Understanding page. Cursor and Windsurf remain unverified: their documentation URLs redirect to other domains.
+
 ## 2.4.1 — 2026-12-13
 
 Patch (corrections from re-verification; no rule or gate changed):
