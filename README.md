@@ -44,7 +44,14 @@ Each phase folder carries `entry.md` (entry criteria), `gates.md` (exit gates ci
 
 **1. Adopt the methodology in your project**
 
-Copy (or submodule) this repo into your project — or reference it. Then:
+Copy (or submodule) this repo into your project — or reference it. Or run the installer, which copies the methodology and creates the host pointer files without overwriting anything:
+
+```bash
+python3 bin/install_methodology.py --target <your-project> --dry-run   # preview
+python3 bin/install_methodology.py --target <your-project>
+```
+
+Then:
 
 ```bash
 # bind the generic rules to YOUR stack
