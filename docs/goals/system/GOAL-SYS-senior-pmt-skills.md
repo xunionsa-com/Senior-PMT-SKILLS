@@ -53,8 +53,8 @@ Dogfood graph: this repository building itself (D12). Constraints: ENTRY.md proh
 
 ## Acceptance
 
-- validators/validate.py = 16/16 PASS and --self-test detects seeded violations
-- bin/render_goal_prompt.py --check = 35/35 rendered
+- validators/validate.py = 17/17 PASS and --self-test detects seeded violations (as of 2.4.0)
+- bin/render_goal_prompt.py --check = 34/34 rendered (as of 2.4.0)
 - remote == local (spot-hash ≥ 5 files) after final push
 - 0 owner-marker leaks outside LICENSE/AUTHORS/NOTICE/headers (generalization lint)
 
