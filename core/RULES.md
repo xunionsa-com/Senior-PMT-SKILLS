@@ -20,6 +20,7 @@ Severity: **CRITICAL** = blocks completion · **HIGH** = pass or justify in writ
 | GEN-06 | CRITICAL | These rules are framework-agnostic. The system's `RULES_HINTS.md` adapter binds them to the stack. Never hardcode another stack's conventions into core work. | Adapter file exists and validator passes. |
 | GEN-07 | CRITICAL | Rule precedence: SEC > DOD > GEN-03 > IMP > DOC/AUD > all else. Conflicts resolve upward. | Audit notes cite precedence when rules collide. |
 | GEN-08 | HIGH | At session start, confirm the rules version (`VERSION` (repo root)) matches the version pinned in `RULES_HINTS.md`; if newer, re-read changed rules. | Startup protocol output shows version check. |
+| GEN-09 | HIGH | **Every command/process execution carries an explicit timeout.** If a command reaches its timeout it must be **halted** (treated as a failure), the root cause diagnosed and repaired — or the timeout raised deliberately with justification — before any retry. Never leave a command hanging indefinitely and never silently retry a timed-out command. | Command logs show an explicit timeout on every invocation; each timeout event has a root-cause + repair (or justified raise) entry in the session log. |
 
 ## SES — Sessions & Recovery
 
