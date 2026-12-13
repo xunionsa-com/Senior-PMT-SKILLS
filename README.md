@@ -3,7 +3,7 @@
 # Senior-PMT-SKILLS
 
 **A goal-driven engineering operating system for AI-assisted development.** One repository
-gives any AI coding host — [removed], Claude, GPT, Gemini, Zed, or any tool that reads repo
+gives any AI coding host — Claude, GPT, Gemini, Zed, or any tool that reads repo
 conventions — a complete, enforceable methodology: a system goal decomposes into phase goals,
 phase goals into session-sized task goals, and **every goal renders into a complete one-prompt
 specification package**. No manual prompt engineering; rules and skills bind implicitly at
@@ -85,7 +85,6 @@ python3 bin/render_goal_prompt.py --check
 | Native conventions | `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` at this repo's root point the host at `ENTRY.md` | hosts that auto-read repo convention files |
 | Shims | `adapters/hosts/<host>/` — thin per-host entry adapters | hosts with custom config locations |
 | Exports | `exports/` — single-file paste bundles for chat-only hosts | any chat UI |
-| Plugin | [removed] plugin packaging of this repo | [removed] |
 
 ## This repo dogfoods itself (D12)
 

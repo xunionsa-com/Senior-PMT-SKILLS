@@ -22,7 +22,7 @@ branch: feat/goal-p09-archive-old-repos
 
 ## Objective
 
-Deprecation notices + archival of the 3 old repos. Human act (HUMAN_ACTS #4), after plugin v2.0.0 (L6).
+Deprecation notices + archival of the 3 old repos. Human act (HUMAN_ACTS #4), per L6.
 
 ## Context
 

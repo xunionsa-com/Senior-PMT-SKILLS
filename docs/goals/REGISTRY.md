@@ -14,7 +14,6 @@ Dogfood graph (D12): this repository building itself. Statuses are law (GEN-03):
 | GOAL-P05-security-defense | phase | 05_security_defense | DONE | [phases/GOAL-P05-security-defense.md](phases/GOAL-P05-security-defense.md) |
 | GOAL-P06-release-deployment | phase | 06_release_deployment | DONE | [phases/GOAL-P06-release-deployment.md](phases/GOAL-P06-release-deployment.md) |
 | GOAL-P07-adoption-feedback | phase | 07_adoption_feedback | IN_PROGRESS | [phases/GOAL-P07-adoption-feedback.md](phases/GOAL-P07-adoption-feedback.md) |
-| GOAL-P08-[removed]-plugin-v2 | phase | 08_[removed]_plugin_v2 | BLOCKED | [phases/GOAL-P08-[removed]-plugin-v2.md](phases/GOAL-P08-[removed]-plugin-v2.md) |
 | GOAL-P09-archive-old-repos | phase | 09_archive_old_repos | PENDING | [phases/GOAL-P09-archive-old-repos.md](phases/GOAL-P09-archive-old-repos.md) |
 | GOAL-SYS-senior-pmt-skills | system | 00_goal_definition | IN_PROGRESS | [system/GOAL-SYS-senior-pmt-skills.md](system/GOAL-SYS-senior-pmt-skills.md) |
 | TASK-P00-001-repo-charter | task | 00_goal_definition | DONE | [tasks/TASK-P00-001-repo-charter.md](tasks/TASK-P00-001-repo-charter.md) |

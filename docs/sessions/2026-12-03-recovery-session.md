@@ -9,7 +9,7 @@ Terminal/work session: `senior-pmt-skills-recovery` (SES-03 naming).
 ```
 $ ls -la /mnt/agents/output/          → total 0  (recreated 22:56, empty)
 $ ls /mnt/agents/work/                → No such file or directory
-$ ls /home/[removed]/.agent/               → No such file or directory
+$ ls <removed-path>/                   → No such file or directory
 $ find / -name session_track.md …     → (no results)
 $ find / -name push_batches.json …    → (no results)
 ```
@@ -44,7 +44,7 @@ $ python3 bin/render_goal_prompt.py --check
 - Layout follows the surviving conventions: PHASE_MODEL §11 colocation map, AUTO_ACTIVATION
   trigger map, README repository map. Where the pre-wipe layout was unknowable, choices follow
   those documents and are recorded in docs/design-decisions/README.md (incident record).
-- Process lesson (now binding, D26 amendment): GitHub is the persistence guarantee —
+- Process lesson (now binding): GitHub is the persistence guarantee —
   push early, push small; local state is a cache.
 
 ## 5. Status (AUD-04)
