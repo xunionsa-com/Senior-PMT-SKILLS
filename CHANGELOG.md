@@ -2,6 +2,13 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## 2.7.0 — 2026-12-13
+
+Minor (new distribution artifact; no rule or gate changed):
+- `bin/build_plugin.py` builds a Claude plugin from the repository sources into `dist/senior-pmt-skills/` (manifest `.claude-plugin/plugin.json`, one folder per skill, and an entry skill from `ENTRY.md`). Optional `--zip`. Stdlib only (D44).
+- Built skill names are lowercased (`SKILL-06` → `skill-06`) because the claude.ai skill rules require lowercase names and folder == name. The repository keeps its names.
+- `dist/` is git-ignored; the build is reproducible from source.
+
 ## 2.6.0 — 2026-12-13
 
 Minor (two new validator checks; validator CLI hardened; no rule ID added or removed):
