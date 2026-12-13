@@ -56,10 +56,10 @@ REQUIREMENTS
 │   │   ├── Performance
 │   │   ├── Security
 │   │   ├── Reliability
-│   │   ├── Usability
+│   │   ├── Interaction capability
 │   │   ├── Maintainability
 │   │   ├── Scalability
-│   │   └── Portability
+│   │   └── Flexibility
 │   ├── Constraints
 │   │   ├── Technical constraints
 │   │   ├── Business constraints
@@ -534,7 +534,7 @@ DOCUMENT STRUCTURE (IEEE 830):
    │   ├── Availability
    │   ├── Security
    │   ├── Maintainability
-   │   └── Portability
+   │   └── Flexibility
    └── Other Requirements
 
 4. Appendices

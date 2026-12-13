@@ -8,6 +8,7 @@ Minor (standard editions updated; rule UI-02 text changes its reference; no rule
 - WCAG 2.1 → WCAG 2.2 in UI-02 and in the accessibility sections of skills SKILL-04, SKILL-13, SKILL-14, and project-analysis-planning-orchestrator, plus the checklist in pro-skills-master-orchestrator.
 - ISO 25010 → ISO/IEC 25010:2023 in project-analysis-planning-orchestrator and SKILL-05.
 - OWASP Top 10 → OWASP Top 10:2025 in pro-skills-master-orchestrator.
+- Quality attributes aligned to the nine characteristics of ISO/IEC 25010:2023 (ADR D33): TST-04 rule text, NFR/QA template, project-analysis §3.6, SKILL-05 §3.1, SKILL-14 tree.
 - Verified by web search on 2026-12-13 (W3C, ISO, OWASP pages). ADR D32 records the change and an open follow-up on quality attributes.
 
 ## 2.0.0 — 2026-12-13

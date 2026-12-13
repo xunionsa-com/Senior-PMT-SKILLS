@@ -142,10 +142,13 @@ For EACH attribute, define: **Target**, **Measurement Method**, **Architecture T
 | Scalability | Handle 10x traffic spike | Auto-scaling, stateless design, sharding | Stress testing, chaos engineering |
 | Availability | 99.99% uptime | Multi-AZ, circuit breakers, graceful degradation | Fault injection, DR drills |
 | Maintainability | Cyclomatic complexity < 10 | Clean code, modular design, linting | Static analysis, code review |
-| Portability | Deploy to 3 clouds in < 1 day | Containerization, IaC, abstraction layers | Multi-cloud deployment test |
-| Usability | Task completion rate > 95% | UX research, A/B testing, accessibility | Usability testing, heuristic eval |
+| Flexibility | Deploy to 3 clouds in < 1 day | Containerization, IaC, abstraction layers | Multi-cloud deployment test |
+| Interaction capability | Task completion rate > 95% | UX research, A/B testing, accessibility | Usability testing, heuristic eval |
 | Security | Zero critical CVEs in prod | Defense in depth, zero-trust, least privilege | Penetration testing, bug bounty |
 | Reliability | MTBF > 720h, MTTR < 30min | Health checks, retries, idempotency | Failure testing, observability |
+| Functional suitability | <define per system> | <define> | <define> |
+| Compatibility | <define per system> | <define> | <define> |
+| Safety | <define per system> | <define> | <define> |
 
 ### 3.7 Testing Strategy (Comprehensive)
 
