@@ -408,11 +408,12 @@ def c17_trigger_map(ctx):
 SECRET_PATTERNS = [
     ("aws access key", re.compile(r"AKIA[0-9A-Z]{16}")),
     ("github token", re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,})")),
-    ("private key block", re.compile(r"-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----")),
+    ("private key block", re.compile(r"-----BEGIN (?:(?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY|PGP PRIVATE KEY BLOCK)-----")),
     ("slack token", re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}")),
     ("openai/anthropic key", re.compile(r"\bsk-(?:ant-)?[A-Za-z0-9_-]{32,}")),
     ("assigned secret", re.compile(r"(?i)\b(?:api[_-]?key|secret|password|passwd|token)\s*[:=]\s*['\"][A-Za-z0-9/+_=-]{16,}['\"]")),
 ]
+SELF_REL = os.path.join("validators", "validate.py")
 SECRET_SCAN_SKIP_EXT = (".png", ".jpg", ".jpeg", ".gif", ".ico", ".pdf", ".zip")
 
 def c18_secret_scan(ctx):
@@ -427,7 +428,8 @@ def c18_secret_scan(ctx):
         for label, rx in SECRET_PATTERNS:
             for m in rx.finditer(text):
                 line = text.count("\n", 0, m.start()) + 1
-                if "SECRET_PATTERNS" in text.splitlines()[line - 1] or "re.compile" in text.splitlines()[line - 1]:
+                # exempt only this scanner's own pattern table, not any line that mentions re.compile
+                if rel == SELF_REL and "re.compile(r" in text.splitlines()[line - 1]:
                     continue
                 hits.append(f"{rel}:{line} {label}")
     return (not hits, f"possible secrets: {hits[:5]}" if hits else
@@ -576,6 +578,18 @@ def self_test():
         open(p, "w", encoding="utf-8").write(t + "\naws key: AKIA" + "ABCDEFGHIJKLMNOP\n")
     seed_and_expect_fail("secret-shaped token committed", m_secret)
 
+    def m_pgp(dst):
+        p = os.path.join(dst, "phases", "03_implementation", "entry.md")
+        t = open(p, encoding="utf-8").read()
+        open(p, "w", encoding="utf-8").write(t + "\n-----BEGIN PGP " + "PRIVATE KEY BLOCK-----\n")
+    seed_and_expect_fail("PGP private key block committed", m_pgp)
+
+    def m_secret_disguised(dst):
+        p = os.path.join(dst, "bin", "render_goal_prompt.py")
+        t = open(p, encoding="utf-8").read()
+        open(p, "w", encoding="utf-8").write(t + "\nTOKEN = 'ghp_" + "A" * 36 + "'  # used with re.compile\n")
+    seed_and_expect_fail("secret hidden behind an exemption-looking comment", m_secret_disguised)
+
     def m_import(dst):
         p = os.path.join(dst, "bin", "render_goal_prompt.py")
         t = open(p, encoding="utf-8").read()
@@ -600,7 +614,7 @@ def self_test():
     if failures:
         print(f"\nself-test: {len(failures)} seeded violation(s) NOT caught: {failures}")
         return 1
-    print("\nself-test: all 10 seeded violation classes detected; 2 CLI misuse cases rejected")
+    print("\nself-test: all 12 seeded violation classes detected; 2 CLI misuse cases rejected")
     return 0
 
 
