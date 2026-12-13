@@ -8,7 +8,14 @@
 - Added: self-test seeds a committed secret and a non-stdlib import, and asserts the two CLI misuse cases fail (12 seeded classes, including a PGP private key block and a token disguised by a comment, + 2 CLI cases).
 - Changed: `bin/render_goal_prompt.py --root <project>` renders a project's own `docs/goals/`; the installer now copies the renderer into `<target>/senior-pmt-skills/bin/`. ENTRY.md step 6 no longer tells projects to run the repository validator.
 - Fixed: README.ar.md header said GPL-3.0; the license is MIT (the footer already said so).
-- VERSION is not bumped here because PR #9 (2.5.0) is still open; the release number is set when both land.
+- VERSION is not bumped here because PR #9 is still open and main is now 2.4.1; the release number is set when both land.
+
+## 2.4.1 — 2026-12-13
+
+Patch (corrections from re-verification; no rule or gate changed):
+- Host note corrected: Cursor and Windsurf are not confirmed to read AGENTS.md (earlier claim withdrawn); Copilot reads AGENTS.md on some surfaces only (`adapters/hosts/README.md`, D42).
+- WCAG current Recommendation recorded as 12 December 2024 (D42). Level AA wording not yet read verbatim.
+- OWASP Top 10:2025 category names confirmed against the official page (D42).
 
 ## 2.4.0 — 2026-12-13
 
