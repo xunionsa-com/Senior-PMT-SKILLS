@@ -2,6 +2,12 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## 2.2.1 — 2026-12-13
+
+Patch (attribution text only; no rule, gate, or behavior change):
+- AUTHORS: removed the self-description with an experience figure. Name, affiliation, and contact line are unchanged.
+- ADR D35 records the owner's decisions on public contact data and the byline.
+
 ## 2.2.0 — 2026-12-13
 
 Minor (new tooling and contributor documents; no rule ID or gate changed):
