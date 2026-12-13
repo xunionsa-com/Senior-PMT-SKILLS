@@ -43,6 +43,14 @@ GOAL-SYS-<slug>            ما يجب أن يحققه النظام (النتي�
 
 **1. تبنّي المنهجية في مشروعك**
 
+يمكنك أيضاً تشغيل المُثبِّت، وهو ينسخ المنهجية وينشئ ملفات تعليمات المضيفين دون استبدال أي ملف موجود:
+
+```bash
+python3 bin/install_methodology.py --target <مشروعك> --dry-run   # معاينة
+python3 bin/install_methodology.py --target <مشروعك>
+```
+
+
 ```bash
 cp adapters/RULES_HINTS.template.md RULES_HINTS.md   # اربط القواعد ببيئة عملك
 cp core/templates/TEMPLATE_goal_system.md docs/goals/system/GOAL-SYS-<هدفك>.md
