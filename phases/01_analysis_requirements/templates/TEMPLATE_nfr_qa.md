@@ -15,12 +15,16 @@ Budgets not listed here default to the adapter's "Performance budgets" section.
 
 ## 2. QA attributes met
 
-| Attribute | Metric | Result | Evidence |
+Nine characteristics of ISO/IEC 25010:2023. Mark a row N/A with a reason if it does not apply.
+
+| Characteristic | Metric | Result | Evidence |
 |---|---|---|---|
-| Correctness | <defect density / test pass rate> | <value> | <report link> |
-| Reliability | <uptime or error rate> | <value> | <link> |
-| Usability | <task success rate, from UI-01 review> | <value> | <link> |
-| Performance | <see section 1> | <value> | <link> |
+| Functional suitability | <completeness or correctness rate> | <value> | <link> |
+| Performance efficiency | <see section 1> | <value> | <link> |
+| Compatibility | <co-existence or interoperability tests passed> | <value> | <link> |
+| Interaction capability | <task success rate, from UI-01 review> | <value> | <link> |
+| Reliability | <availability or error rate> | <value> | <link> |
 | Security | <open CRITICAL/HIGH count> | <0> | <audit link> |
 | Maintainability | <complexity or duplication metric> | <value> | <link> |
-| Portability | <supported targets tested> | <value> | <link> |
+| Flexibility | <supported targets tested> | <value> | <link> |
+| Safety | <hazards identified and mitigated> | <value> | <link> |

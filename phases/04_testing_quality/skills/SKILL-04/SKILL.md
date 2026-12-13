@@ -502,7 +502,7 @@ QUALITY GATES:
 
 ## 7. SPECIALIZED TESTING
 
-### 7.1 Accessibility Testing (WCAG 2.1)
+### 7.1 Accessibility Testing (WCAG 2.2)
 ```
 FOUR PRINCIPLES (POUR):
 ├── Perceivable: Information must be presentable

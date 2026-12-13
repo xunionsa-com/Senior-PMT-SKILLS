@@ -1,7 +1,7 @@
 ---
 name: SKILL-05
 version: 1.0.0
-description: "Quality assurance systems and metrics. Use when defining quality attributes, building QA processes, setting coverage/defect metrics, auditing quality gates, or institutionalizing continuous quality. Triggers: QA, quality metrics, defect density, coverage, quality gate, ISO 25010."
+description: "Quality assurance systems and metrics. Use when defining quality attributes, building QA processes, setting coverage/defect metrics, auditing quality gates, or institutionalizing continuous quality. Triggers: QA, quality metrics, defect density, coverage, quality gate, ISO/IEC 25010:2023."
 classification: HIGH
 domain: Quality Management, Process Improvement, Compliance
 level: Expert / Principal
@@ -54,7 +54,7 @@ QUALITY ASSURANCE STRATEGY
 │   └── Process compliance targets
 ├── 3. Quality Standards
 │   ├── ISO 9001 (Quality Management)
-│   ├── ISO 25010 (Software Quality)
+│   ├── ISO/IEC 25010:2023 (Software Quality)
 │   ├── IEEE 730 (Software QA Plans)
 │   └── Industry-specific (ISO 13485, ISO 27001, etc.)
 ├── 4. QA Processes
@@ -95,7 +95,7 @@ QUALITY ASSURANCE STRATEGY
 
 ---
 
-## 3. QUALITY ATTRIBUTES (ISO 25010)
+## 3. QUALITY ATTRIBUTES (ISO/IEC 25010:2023)
 
 ### 3.1 Product Quality Model
 ```
@@ -113,12 +113,12 @@ COMPATIBILITY:
 ├── Co-existence: Works alongside other products
 └── Interoperability: Exchanges information with other systems
 
-USABILITY:
+INTERACTION CAPABILITY:
 ├── Appropriateness Recognizability: Users recognize suitability
 ├── Learnability: Easy to learn
 ├── Operability: Easy to operate and control
 ├── User Error Protection: Protects against user errors
-├── User Interface Aesthetics: Pleasing UI
+├── User Engagement: Pleasing and engaging interaction
 └── Accessibility: Usable by people with disabilities
 
 RELIABILITY:
@@ -142,11 +142,18 @@ MAINTAINABILITY:
 ├── Testability: Easy to validate modifications
 └── Compliance: Adheres to standards
 
-PORTABILITY:
+FLEXIBILITY:
 ├── Adaptability: Adaptable to different environments
 ├── Installability: Easy to install/uninstall
 ├── Replaceability: Replaceable with other software
-└── Compliance: Adheres to portability standards
+└── Compliance: Adheres to flexibility standards
+
+SAFETY:
+├── Operational constraints: Safe behavior within defined limits
+├── Risk identification: Hazards are found and recorded
+├── Fail-safe: Safe state on failure
+├── Hazard warning: Users are warned of residual hazards
+└── Safe integration: Safe interaction with other systems
 ```
 
 ### 3.2 Quality Attribute Scenarios
@@ -377,7 +384,7 @@ ISO 9001: Quality Management Systems
 ├── Evidence-based decisions
 └── Relationship management
 
-ISO 25010: Systems and Software Quality
+ISO/IEC 25010:2023: Systems and Software Quality
 ├── (See Section 3.1 above)
 
 ISO 27001: Information Security Management

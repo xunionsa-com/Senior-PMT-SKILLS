@@ -56,10 +56,10 @@ REQUIREMENTS
 │   │   ├── Performance
 │   │   ├── Security
 │   │   ├── Reliability
-│   │   ├── Usability
+│   │   ├── Interaction capability
 │   │   ├── Maintainability
 │   │   ├── Scalability
-│   │   └── Portability
+│   │   └── Flexibility
 │   ├── Constraints
 │   │   ├── Technical constraints
 │   │   ├── Business constraints
@@ -331,7 +331,7 @@ COMPLIANCE:
 ### 5.3 Usability Requirements
 ```
 ACCESSIBILITY:
-├── WCAG 2.1 Level AA compliance
+├── WCAG 2.2 Level AA compliance
 ├── Screen reader compatible
 ├── Keyboard navigation for all functions
 ├── Color contrast: 4.5:1 minimum
@@ -534,7 +534,7 @@ DOCUMENT STRUCTURE (IEEE 830):
    │   ├── Availability
    │   ├── Security
    │   ├── Maintainability
-   │   └── Portability
+   │   └── Flexibility
    └── Other Requirements
 
 4. Appendices
