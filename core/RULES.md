@@ -92,7 +92,7 @@ Severity: **CRITICAL** = blocks completion · **HIGH** = pass or justify in writ
 | TST-01 | CRITICAL | Every phase ships a **test plan + test cases** covering: unit, component, integration, system, end-user/UAT, plus performance and security suites. | `test-plan-<phase>.md` + executed results. |
 | TST-02 | CRITICAL | Every implemented function has at least: 1 happy-path test, 1 validation-failure test, 1 authorization test (where applicable). | Test inventory ↔ function inventory mapping = complete. |
 | TST-03 | HIGH | Regression suite runs on every change; a failure blocks the commit. | CI run. |
-| TST-04 | HIGH | QA attributes file per phase: correctness, reliability, usability, performance, security, maintainability, portability — each with metric + result. | `qa-<phase>.md` complete. |
+| TST-04 | HIGH | QA attributes file per phase: the nine characteristics of ISO/IEC 25010:2023 (functional suitability, performance efficiency, compatibility, interaction capability, reliability, security, maintainability, flexibility, safety) — each with metric + result. | `qa-<phase>.md` complete. |
 | TST-05 | MEDIUM | Bug taxonomy enforced: every found bug is logged with severity, root cause, fix, and regression test. | Bug register. |
 
 ## LOG — Logging & Observability
@@ -109,7 +109,7 @@ Severity: **CRITICAL** = blocks completion · **HIGH** = pass or justify in writ
 | ID | Sev | Rule | Verification |
 |---|---|---|---|
 | UI-01 | HIGH | All UI conforms to HCI metrics & guidance; usability heuristics reviewed per phase. | `uiux-<phase>.md` checklist. |
-| UI-02 | HIGH | Accessibility: WCAG 2.1 AA — keyboard navigation, focus management, ARIA labels, contrast, screen-reader paths. | Axe/Lighthouse audit = 0 serious violations. |
+| UI-02 | HIGH | Accessibility: WCAG 2.2 AA — keyboard navigation, focus management, ARIA labels, contrast, screen-reader paths. | Axe/Lighthouse audit = 0 serious violations. |
 | UI-03 | MEDIUM | Internationalization-ready: no hardcoded strings; RTL support where required by the system spec. | i18n lint + RTL screenshot pass. |
 | UI-04 | MEDIUM | Responsive across the system's supported breakpoints. | Visual test matrix. |
 
