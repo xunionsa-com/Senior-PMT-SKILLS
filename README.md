@@ -28,7 +28,7 @@ bar as **machine-checkable structure**:
 - **Skills** — 32 professional/orchestrator skills colocated with the lifecycle phase they serve.
 - **Implicit activation** — the right rules and delegates bind automatically at every task,
   goal, and phase (`core/AUTO_ACTIVATION.md`). No opt-out; validator-enforced.
-- **Validators** — 16 mechanical checks (`validators/validate.py`) including goal-graph
+- **Validators** — 17 mechanical checks (`validators/validate.py`) including goal-graph
   integrity, DoR lint, generalization lint, and evidence requirements. Green or it didn't happen.
 
 ## The 10 phases
@@ -73,7 +73,7 @@ it cites, the auto-activated skills, and the execution protocol (branch, gates, 
 **3. Prove it**
 
 ```bash
-python3 validators/validate.py            # 16 checks, exit 0 = green
+python3 validators/validate.py            # 17 checks, exit 0 = green
 python3 validators/validate.py --self-test
 python3 bin/render_goal_prompt.py --check
 ```
