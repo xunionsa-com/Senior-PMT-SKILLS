@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT,
-# Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of Senior-PMT-SKILLS
+# Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of Senior-PMT-SKILLS
 """validate.py — 16 mechanical repo checks + self-test. Green or it didn't happen.
 
 Stdlib-only. No network. Exit 0 when all checks pass, 1 otherwise.

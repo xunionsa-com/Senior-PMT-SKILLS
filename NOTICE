@@ -1,20 +1,21 @@
-Senior-PMT-SKILLS — Third-party & lineage notices
+Senior-PMT-SKILLS — Lineage and third-party notices
 
-This work incorporates content from the author's earlier projects:
+This repository is distributed under the MIT License (see LICENSE).
+Copyright (c) 2026 Eng. Salah Alssayani.
 
-1. "senior-implementation-rules" (AI Development Master Rules, ADMR v2.0.0)
-   Copyright (c) 2026 Eng. Salah-Alssayani. GPL-3.0.
+Lineage. The content below was consolidated into this repository in version 1.0.0.
 
-2. "pro-skills-senior-full-stack-software-engineer"
-   Copyright (c) 2026 Eng. Salah-Alssayani. MIT License.
-   MIT permission notice: Permission is hereby granted, free of charge, to any person
-   obtaining a copy of this software and associated documentation files (the
-   "Software"), to deal in the Software without restriction, including without
-   limitation the rights to use, copy, modify, merge, publish, distribute,
-   sublicense, and/or sell copies of the Software.
+1. "senior-implementation-rules" (AI Development Master Rules, ADMR v2.0.0).
+   Originally released under GPL-3.0 by the same copyright holder. Relicensed under MIT
+   with this repository's version 2.0.0 (decision D31 in docs/design-decisions/README.md).
+   Releases 1.0.0 through 1.2.0 of this repository remain GPL-3.0.
 
-3. "delegate-skills"
-   Copyright (c) 2026 Eng. Salah-Alssayani. MIT License. (Same MIT permission notice.)
+2. "pro-skills-senior-full-stack-software-engineer".
+   MIT License. Copyright (c) 2026 Eng. Salah Alssayani. The source LICENSE file spells the
+   holder "Allsayani".
 
-MIT-licensed components are incorporated under MIT terms, which permit
-sublicensing; the combined work is distributed under GPL-3.0.
+3. "delegate-skills".
+   MIT License. Copyright (c) 2026 Eng. Salah Alssayani. The source LICENSE file spells the
+   holder "Allsayani".
+
+The MIT permission notice of the source packages is the same text as LICENSE.

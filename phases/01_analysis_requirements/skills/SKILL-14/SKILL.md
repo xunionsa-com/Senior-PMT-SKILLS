@@ -7,7 +7,7 @@ domain: Requirements Elicitation, Analysis, Specification, Traceability, Validat
 level: Expert / Principal
 ---
 
-> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of **Senior-PMT-SKILLS**
+> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of **Senior-PMT-SKILLS**
 
 # 📋 SKILL-14: Requirements Engineering
 

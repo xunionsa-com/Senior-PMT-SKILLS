@@ -1,4 +1,4 @@
-> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of **Senior-PMT-SKILLS**
+> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of **Senior-PMT-SKILLS**
 
 ---
 id: GOAL-SYS-senior-pmt-skills
@@ -22,7 +22,7 @@ branch: feat/goal-sys-senior-pmt-skills
 
 ## Objective
 
-Build and publish Senior-PMT-SKILLS: one universal, public, GPL-3.0, model-agnostic repository giving any AI host a complete goal-driven engineering methodology — 100% of repo files validator-green and published to xunionsa-com/Senior-PMT-SKILLS.
+Build and publish Senior-PMT-SKILLS: one universal, public, MIT-licensed (from 2.0.0; GPL-3.0 before), model-agnostic repository giving any AI host a complete goal-driven engineering methodology — 100% of repo files validator-green and published to xunionsa-com/Senior-PMT-SKILLS.
 
 ## Context
 
