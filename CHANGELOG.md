@@ -2,6 +2,11 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## 2.5.0 — 2026-12-13
+
+Minor (one rule added):
+- GEN-09 (HIGH) added: every command or process runs with an explicit timeout; a timed-out command is halted, its root cause repaired or the timeout raised with written justification, and it is never retried blindly (D42). Source: ADMR 2.1.0 local edition of 2026-10-20 (`.opencode/senior-rules`), the only copy that held this rule.
+
 ## 2.4.0 — 2026-12-13
 
 Minor (content removal, verification method, and one verified rename):
