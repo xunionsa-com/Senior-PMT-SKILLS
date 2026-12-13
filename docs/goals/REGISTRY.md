@@ -62,3 +62,42 @@ The local tree was lost in a sandbox storage wipe at 26/155 files published. Rec
 ## Publish complete (2026-12-04)
 
 Publish finished: 156/156 non-deferred files on remote; full-tree verification PASS (`/git/trees/main?recursive=1`: all remote blob SHAs == local disk); GitHub detects GPL-3.0. All P06 children DONE: `v1.0.0` tag + release created 2026-12-04, tag → `81545efd` (TASK-P06-004); `.github/workflows/validate.yml` added via owner web UI (`fda27da5`), CI run `47208029218` green (TASK-P06-003). GOAL-P07 adoption_feedback OPENED 2026-12-04 (entry criteria met: release live + CI wired). Zero BLOCKED-EXTERNAL remaining.
+
+## Skill index (generated from SKILL.md frontmatter, D30)
+
+Regenerate by rerunning the frontmatter scan; do not edit by hand. Total: 32 skills.
+
+| Skill | Location | Scope | Summary |
+|---|---|---|---|
+| `SKILL-01` | `core/skills\SKILL-01` | core (cross-phase) | Project management and planning for software projects. |
+| `SKILL-02` | `core/skills\SKILL-02` | core (cross-phase) | Software development life cycle governance end to end. |
+| `SKILL-06` | `core/skills\SKILL-06` | core (cross-phase) | Security and cyber defense for software systems. |
+| `SKILL-09` | `core/skills\SKILL-09` | core (cross-phase) | Risk management for software projects. |
+| `SKILL-10` | `core/skills\SKILL-10` | core (cross-phase) | Agile methodologies and team facilitation. |
+| `agent-entry-reference` | `core/skills\agent-entry-reference` | core (cross-phase) | Agent entry reference for the delegate skill ecosystem. |
+| `agent-health-context-manager` | `core/skills\agent-health-context-manager` | core (cross-phase) | Agent health and context window manager. |
+| `cross-skill-phase-transition-orchestrator` | `core/skills\cross-skill-phase-transition-orchestrator` | core (cross-phase) | Cross-skill phase transition orchestrator. |
+| `documentation-knowledge-base` | `core/skills\documentation-knowledge-base` | core (cross-phase) | Documentation and knowledge base manager. |
+| `master-entry-orchestrator` | `core/skills\master-entry-orchestrator` | core (cross-phase) | Single unified entry point and meta-orchestrator for multi-agent SDLC work. |
+| `pro-skills-master-orchestrator` | `core/skills\pro-skills-master-orchestrator` | core (cross-phase) | Master orchestrator for the 14 pro domain skills. |
+| `skill-governance-meta-manager` | `core/skills\skill-governance-meta-manager` | core (cross-phase) | Skill governance meta-manager. |
+| `stakeholder-communication-reporter` | `core/skills\stakeholder-communication-reporter` | core (cross-phase) | Stakeholder communication and reporting skill. |
+| `SKILL-03` | `phases\01_analysis_requirements\skills\SKILL-03` | 01_analysis_requirements | Business strategy, marketing, and product positioning for software products. |
+| `SKILL-14` | `phases\01_analysis_requirements\skills\SKILL-14` | 01_analysis_requirements | Requirements engineering. |
+| `project-analysis-planning-orchestrator` | `phases\01_analysis_requirements\skills\project-analysis-planning-orchestrator` | 01_analysis_requirements | Multi-agent analysis and SDLC planning orchestrator. |
+| `SKILL-07` | `phases\02_architecture_design\skills\SKILL-07` | 02_architecture_design | Software and system architecture. |
+| `SKILL-08` | `phases\02_architecture_design\skills\SKILL-08` | 02_architecture_design | Systems integration and AI integration engineering. |
+| `SKILL-13` | `phases\02_architecture_design\skills\SKILL-13` | 02_architecture_design | HCI and UI/UX engineering. |
+| `SKILL-11` | `phases\03_implementation\skills\SKILL-11` | 03_implementation | Parallel execution and multi-agent/multi-track development. |
+| `parallel-multi-agent-implementation-orchestrator` | `phases\03_implementation\skills\parallel-multi-agent-implementation-orchestrator` | 03_implementation | Parallel multi-agent implementation orchestrator. |
+| `SKILL-04` | `phases\04_testing_quality\skills\SKILL-04` | 04_testing_quality | Manual testing, exploratory testing, and bug hunting. |
+| `SKILL-05` | `phases\04_testing_quality\skills\SKILL-05` | 04_testing_quality | Quality assurance systems and metrics. |
+| `SKILL-12` | `phases\04_testing_quality\skills\SKILL-12` | 04_testing_quality | Test automation engineering. |
+| `experimentation-ab-testing-metrics` | `phases\06_release_deployment\skills\experimentation-ab-testing-metrics` | 06_release_deployment | Experimentation and A/B testing metrics skill. |
+| `multi-environment-promotion` | `phases\06_release_deployment\skills\multi-environment-promotion` | 06_release_deployment | Multi-environment promotion skill. |
+| `cost-optimization-finops` | `phases\07_operations_observability\skills\cost-optimization-finops` | 07_operations_observability | Cost optimization (FinOps) skill. |
+| `data-operations-dataops` | `phases\07_operations_observability\skills\data-operations-dataops` | 07_operations_observability | Data operations (DataOps) skill. |
+| `operations-observability-orchestrator` | `phases\07_operations_observability\skills\operations-observability-orchestrator` | 07_operations_observability | Production operations and observability orchestrator. |
+| `security-operations-secops` | `phases\07_operations_observability\skills\security-operations-secops` | 07_operations_observability | Security operations (SecOps) skill. |
+| `compliance-audit-automation` | `phases\08_maintenance_evolution\skills\compliance-audit-automation` | 08_maintenance_evolution | Compliance audit automation skill. |
+| `continuous-evolution-debt-manager` | `phases\08_maintenance_evolution\skills\continuous-evolution-debt-manager` | 08_maintenance_evolution | Technical debt and continuous evolution manager. |
