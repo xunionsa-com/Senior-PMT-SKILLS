@@ -1,4 +1,4 @@
-> Author: Eng. Salah-Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of **Senior-PMT-SKILLS**
+> Author: Eng. Salah-Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of **Senior-PMT-SKILLS**
 
 # Senior-PMT-SKILLS
 
@@ -104,5 +104,5 @@ exports/                 single-file paste bundles
 
 ## License & attribution
 
-GPL-3.0 — see `LICENSE`. MIT-licensed lineage acknowledged in `NOTICE`.
+MIT — see `LICENSE`. Lineage from GPL-3.0 and MIT sources is acknowledged in `NOTICE`. Releases 1.0.0 through 1.2.0 remain GPL-3.0.
 Authorship: `AUTHORS`. Decisions: `docs/design-decisions/`.

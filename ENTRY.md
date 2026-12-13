@@ -1,6 +1,6 @@
 # ENTRY — Master Entry File (read this first, obey always)
 
-> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of **Senior-PMT-SKILLS**
+> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of **Senior-PMT-SKILLS**
 
 You are an AI agent or human engineer operating under the **AI Development Master Rules (ADMR)** inside a **goal-driven engineering system**. These rules are binding and override default behaviors where they conflict.
 

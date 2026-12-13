@@ -1,6 +1,6 @@
 # PHASE MODEL — Goal State Machine & Lifecycle Taxonomy
 
-> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of **Senior-PMT-SKILLS**
+> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of **Senior-PMT-SKILLS**
 
 This is the executable model of the repo: how a goal enters, decomposes, flows through phases, and completes — with evidence at every gate.
 

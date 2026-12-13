@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT,
-# Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of Senior-PMT-SKILLS
+# Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of Senior-PMT-SKILLS
 """render_goal_prompt.py — render a goal's complete one-prompt execution package.
 
 Implements the 4-layer implicit binding (core/AUTO_ACTIVATION.md, D18):

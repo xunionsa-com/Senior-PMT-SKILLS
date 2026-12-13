@@ -5,7 +5,7 @@ description: "Technical debt and continuous evolution manager. Use for debt trac
 classification: HIGH — Sustainability Layer
 ---
 
-> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of **Senior-PMT-SKILLS**
+> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of **Senior-PMT-SKILLS**
 
 # Skill: Continuous Evolution & Technical Debt Management
 ## Version: 1.0.0

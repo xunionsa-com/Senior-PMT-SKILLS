@@ -82,5 +82,5 @@ python3 bin/render_goal_prompt.py --check
 
 ## الرخصة والنسب
 
-GPL-3.0 — انظر `LICENSE`. النسب للأعمال ذات رخصة MIT موثق في `NOTICE`.
+MIT — انظر `LICENSE`. النسب للأعمال ذات رخصة GPL-3.0 وMIT موثق في `NOTICE`. الإصدارات 1.0.0 إلى 1.2.0 بترخيص GPL-3.0.
 المؤلفية في `AUTHORS`، والقرارات في `docs/design-decisions/`.
