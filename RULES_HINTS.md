@@ -14,7 +14,7 @@ file is Senior-PMT-SKILLS' own adapter and only describes this repo.
 | Tooling | Python 3, **standard library only** (`bin/`, `validators/`) — zero third-party dependencies |
 | VCS | git + GitHub; branches `feat/<goal-id>`; one goal = one branch = one PR |
 | CI | `.github/workflows/validate.yml` runs `validators/validate.py` on every PR |
-| Testing | `python3 validators/validate.py` (16 checks) + `--self-test` + `bin/render_goal_prompt.py --check` |
+| Testing | `python3 validators/validate.py` (17 checks) + `--self-test` + `bin/render_goal_prompt.py --check` |
 | Secrets | none required; no credentials, tokens, or network calls anywhere |
 
 ## Rule bindings (examples)

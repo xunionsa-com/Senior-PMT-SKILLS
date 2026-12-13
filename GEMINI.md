@@ -11,6 +11,6 @@ Context for Gemini:
   complete prompt package (goal spec + cited rules verbatim + auto-bound skills + protocol).
 - Rules catalog: `core/RULES.md`; precedence SEC > DOD > GEN-03 > IMP > DOC/AUD.
 - Implicit activation: `core/AUTO_ACTIVATION.md` binds delegates by context automatically.
-- Quality gate: `python3 validators/validate.py` (16 checks) must pass; attach raw output.
+- Quality gate: `python3 validators/validate.py` (17 checks) must pass; attach raw output.
 - Branching: `feat/<goal-id>`; one goal = one branch = one PR.
 - Goals with `requires_human_act: true` stop for human confirmation (see `core/HUMAN_ACTS.md`).
