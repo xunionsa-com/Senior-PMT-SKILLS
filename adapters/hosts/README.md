@@ -33,17 +33,18 @@ Hosts without a repo-convention mechanism (chat-only UIs, IDE plugins with their
 Xcode-integrated assistants, etc.) are served by `exports/` paste-bundles — same content,
 single file, no installation.
 
-**Cursor, GitHub Copilot, and Windsurf** read the root `AGENTS.md` file, so they need no
-separate shim (D24). Each host's own file is also read where it exists:
+**Cursor, GitHub Copilot, and Windsurf** get no shim (D24). Status after re-checking the official
+documentation on 2026-12-13 (D42):
 
-| Host | Reads | Source checked |
-|---|---|---|
-| Cursor | `AGENTS.md` at the root (`.cursor/rules` is its native mechanism) | [cursor.com/docs/rules](https://cursor.com/docs/rules) |
-| GitHub Copilot | `AGENTS.md` as agent instructions (lower precedence than repository instructions in `.github/copilot-instructions.md`) | [docs.github.com: repository instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions) |
-| Windsurf | `AGENTS.md` (rules are read from `.windsurf/rules/`) | [docs.windsurf.com: memories and rules](https://docs.windsurf.com/plugins/cascade/memories) |
+| Host | Native file | Reads AGENTS.md? | Source checked |
+|---|---|---|---|
+| GitHub Copilot | `.github/copilot-instructions.md` (repository-wide); `.github/instructions/**/*.instructions.md` (path-specific) | Yes, on some surfaces only: VS Code Chat, cloud agent, code review, Copilot CLI. GitHub.com Copilot Chat is not listed. Precedence depends on the client. | [add repository instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions); [support reference](https://docs.github.com/en/copilot/reference/custom-instructions-support) |
+| Cursor | `.cursor/rules` (from an earlier search result; not re-verified) | **Unverified.** The docs URL redirects to another product's domain, and no page was read. | [cursor.com/docs/rules](https://cursor.com/docs/rules) (redirects) |
+| Windsurf | `.windsurf/rules` and `global_rules.md`; each rules file is limited to 12,000 characters | **Not documented.** The official docs (docs.devin.ai, adopted as Windsurf's source by owner decision, 2026-12-13) do not mention AGENTS.md. Not relied on. | [memories and rules](https://docs.devin.ai/windsurf/plugins/cascade/memories) |
 
-These were checked against search results from the official documentation, not by opening
-every page in full. Re-check the cited pages before a release that depends on them.
+**Correction:** an earlier version of this note said all three read the root `AGENTS.md`. That was wrong for
+Cursor and Windsurf, and only partly right for Copilot. Cursor is still unverified (its docs redirect to another domain). Windsurf's
+documentation does not mention `AGENTS.md`, so do not rely on it for Windsurf.
 
 ## Contributing an adapter
 

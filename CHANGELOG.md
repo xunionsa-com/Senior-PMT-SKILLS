@@ -5,7 +5,25 @@
 ## 2.5.0 — 2026-12-13
 
 Minor (one rule added):
-- GEN-09 (HIGH) added: every command or process runs with an explicit timeout; a timed-out command is halted, its root cause repaired or the timeout raised with written justification, and it is never retried blindly (D42). Source: ADMR 2.1.0 local edition of 2026-10-20 (`.opencode/senior-rules`), the only copy that held this rule.
+- GEN-09 (HIGH) added: every command or process runs with an explicit timeout; a timed-out command is halted, its root cause repaired or the timeout raised with written justification, and it is never retried blindly (D43). Source: ADMR 2.1.0 local edition of 2026-10-20 (`.opencode/senior-rules`), the only copy that held this rule.
+
+## 2.4.3 — 2026-12-13
+
+Patch (verification record only):
+- Windsurf source adopted by owner decision: docs.devin.ai (docs.windsurf.com redirects there). Its page does not mention AGENTS.md, so the adapter note no longer relies on it for Windsurf (`adapters/hosts/README.md`, D42).
+- Cursor remains unverified.
+
+## 2.4.2 — 2026-12-13
+
+Patch (verification record only):
+- D42 updated: WCAG 2.2 Level AA wording confirmed verbatim from the W3C Understanding page. Cursor and Windsurf remain unverified: their documentation URLs redirect to other domains.
+
+## 2.4.1 — 2026-12-13
+
+Patch (corrections from re-verification; no rule or gate changed):
+- Host note corrected: Cursor and Windsurf are not confirmed to read AGENTS.md (earlier claim withdrawn); Copilot reads AGENTS.md on some surfaces only (`adapters/hosts/README.md`, D42).
+- WCAG current Recommendation recorded as 12 December 2024 (D42). Level AA wording not yet read verbatim.
+- OWASP Top 10:2025 category names confirmed against the official page (D42).
 
 ## 2.4.0 — 2026-12-13
 
