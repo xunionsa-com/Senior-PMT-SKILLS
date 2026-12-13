@@ -28,7 +28,7 @@ bar as **machine-checkable structure**:
 - **Skills** — 32 professional/orchestrator skills colocated with the lifecycle phase they serve.
 - **Implicit activation** — the right rules and delegates bind automatically at every task,
   goal, and phase (`core/AUTO_ACTIVATION.md`). No opt-out; validator-enforced.
-- **Validators** — 17 mechanical checks (`validators/validate.py`) including goal-graph
+- **Validators** — 18 mechanical checks (`validators/validate.py`) including goal-graph
   integrity, DoR lint, generalization lint, and evidence requirements. Green or it didn't happen.
 
 ## The 10 phases
@@ -73,7 +73,7 @@ it cites, the auto-activated skills, and the execution protocol (branch, gates, 
 **3. Prove it**
 
 ```bash
-python3 validators/validate.py            # 17 checks, exit 0 = green
+python3 validators/validate.py            # 18 checks, exit 0 = green
 python3 validators/validate.py --self-test
 python3 bin/render_goal_prompt.py --check
 ```
@@ -89,7 +89,7 @@ python3 bin/render_goal_prompt.py --check
 ## This repo dogfoods itself (D12)
 
 `docs/goals/` contains the live goal graph of **this repository building itself** — 1 system
-goal, 10 phase goals, 24 task goals, tracked in `docs/goals/REGISTRY.md`. It is the worked
+goal, 9 phase goals, 24 task goals, tracked in `docs/goals/REGISTRY.md`. It is the worked
 example: copy its shape for your project.
 
 ## Repository map
@@ -102,7 +102,7 @@ docs/goals/              goal graph (dogfood example) + registry + metrics
 docs/design-decisions/   ADR index (D1–D25, L1–L7)
 docs/sessions/           session logs (raw-output evidence)
 bin/                     render_goal_prompt.py — goal → one-prompt package
-validators/              validate.py — 16 repo checks + self-test
+validators/              validate.py — 18 repo checks + self-test
 adapters/                RULES_HINTS template + host shims
 exports/                 single-file paste bundles
 .github/workflows/       CI: validator green required to merge (L5)

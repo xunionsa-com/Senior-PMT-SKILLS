@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT,
 # Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of Senior-PMT-SKILLS
-"""validate.py — 17 mechanical repo checks + self-test. Green or it didn't happen.
+"""validate.py — 18 mechanical repo checks + self-test. Green or it didn't happen.
 
 Stdlib-only. No network. Exit 0 when all checks pass, 1 otherwise.
 
 Usage:
-  python3 validators/validate.py [--root PATH]   # run the 17 checks
+  python3 validators/validate.py [PATH | --root PATH]   # run the 18 checks (default: this checkout)
   python3 validators/validate.py --self-test     # seed violations into a temp copy; all must be caught
 """
-import os, re, shutil, subprocess, sys, tempfile
+import ast, os, re, shutil, subprocess, sys, tempfile
 
 VERSION = "1.0.0"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -404,6 +404,56 @@ def c17_trigger_map(ctx):
     return (True, f"{rows} trigger rows; all {len(named)} named skills exist")
 
 
+# secret patterns, built by concatenation so this file does not trip its own scan
+SECRET_PATTERNS = [
+    ("private key block", re.compile("-----BEGIN " + r"(?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----")),
+    ("AWS access key id", re.compile("AK" + r"IA[0-9A-Z]{16}")),
+    ("GitHub token", re.compile(r"\b(?:gh" + r"[pousr]_[A-Za-z0-9]{36,}|github" + r"_pat_[A-Za-z0-9_]{40,})")),
+    ("Slack token", re.compile(r"\bxo" + r"x[abposr]-[A-Za-z0-9-]{10,}")),
+    ("Google API key", re.compile("AI" + r"za[0-9A-Za-z_-]{35}")),
+    ("generic API secret", re.compile(r"(?i)\b(?:api[_-]?key|secret|token|password)\s*[:=]\s*['\"][A-Za-z0-9/+_=-]{20,}['\"]")),
+]
+TEXT_EXTS = (".md", ".py", ".js", ".ts", ".json", ".yml", ".yaml", ".toml", ".txt", ".csv", ".sh", ".ps1", ".cfg", ".ini", ".env")
+
+
+def c18_secrets_and_imports(ctx):
+    hits = []
+    for rel in rel_files(ctx.root):
+        if not rel.endswith(TEXT_EXTS) and os.path.basename(rel) not in ("LICENSE", "NOTICE", "AUTHORS", "VERSION"):
+            continue
+        try:
+            text = open(os.path.join(ctx.root, rel), encoding="utf-8").read()
+        except (UnicodeDecodeError, OSError):
+            continue
+        for label, pat in SECRET_PATTERNS:
+            m = pat.search(text)
+            if m:
+                hits.append(f"{rel}:{text.count(chr(10), 0, m.start()) + 1} {label}")
+    stdlib = getattr(sys, "stdlib_module_names", None)
+    if stdlib is None:
+        return (False, "Python 3.10+ required for the stdlib-import check")
+    for d in ("bin", "validators"):
+        base = os.path.join(ctx.root, d)
+        if not os.path.isdir(base):
+            continue
+        local = {os.path.splitext(f)[0] for f in os.listdir(base) if f.endswith(".py")}
+        for rel in rel_files(base, exts=(".py",)):
+            path = os.path.join(base, rel)
+            tree = ast.parse(open(path, encoding="utf-8").read(), filename=path)
+            for node in ast.walk(tree):
+                names = []
+                if isinstance(node, ast.Import):
+                    names = [a.name for a in node.names]
+                elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                    names = [node.module]
+                for n in names:
+                    top = n.split(".")[0]
+                    if top not in stdlib and top not in local:
+                        hits.append(f"{d}/{rel}:{node.lineno} non-stdlib import {top}")
+    return (not hits, f"secrets / non-stdlib imports: {hits[:5]}" if hits else
+            "no secret patterns in text files; shipped scripts import stdlib only")
+
+
 CHECKS = [
     ("01 required files", c01_required_files),
     ("02 attribution headers", c02_attribution_headers),
@@ -422,6 +472,7 @@ CHECKS = [
     ("15 registry/version sync", c15_registry_version_sync),
     ("16 renderer check", c16_renderer_check),
     ("17 trigger map skills", c17_trigger_map),
+    ("18 secrets and stdlib imports", c18_secrets_and_imports),
 ]
 
 
@@ -515,10 +566,22 @@ def self_test():
         open(p, "w", encoding="utf-8").write(t.replace("cost-optimization-finops", "cost-optimization-ghost"))
     seed_and_expect_fail("trigger map names unknown skill", m_trigger)
 
+    def m_secret(dst):
+        p = os.path.join(dst, "docs", "goals", "METRICS.md")
+        t = open(p, encoding="utf-8").read()
+        open(p, "w", encoding="utf-8").write(t + "\naws key: " + "AK" + "IA" + "ABCDEFGHIJKLMNOP" + "\n")
+    seed_and_expect_fail("committed secret", m_secret)
+
+    def m_import(dst):
+        p = os.path.join(dst, "bin", "render_goal_prompt.py")
+        t = open(p, encoding="utf-8").read()
+        open(p, "w", encoding="utf-8").write(t + "\nimport requests  # seeded\n")
+    seed_and_expect_fail("non-stdlib import in shipped script", m_import)
+
     if failures:
         print(f"\nself-test: {len(failures)} seeded violation(s) NOT caught: {failures}")
         return 1
-    print("\nself-test: all 8 seeded violation classes detected")
+    print("\nself-test: all 10 seeded violation classes detected")
     return 0
 
 
@@ -526,7 +589,23 @@ def main(argv=None):
     argv = argv or sys.argv[1:]
     if "--self-test" in argv:
         return self_test()
-    root = os.path.abspath(argv[argv.index("--root") + 1]) if "--root" in argv else ROOT
+    root, rest = ROOT, list(argv)
+    if "--root" in rest:
+        i = rest.index("--root")
+        if i + 1 >= len(rest):
+            print("validate: --root needs a PATH", file=sys.stderr)
+            return 2
+        root = rest[i + 1]
+        del rest[i:i + 2]
+    elif len(rest) == 1 and not rest[0].startswith("-"):
+        root = rest.pop()
+    if rest:
+        print(f"validate: unknown arguments: {rest}", file=sys.stderr)
+        return 2
+    root = os.path.abspath(root)
+    if not os.path.isdir(root):
+        print(f"validate: not a directory: {root}", file=sys.stderr)
+        return 2
     return 0 if run(root) else 1
 
 

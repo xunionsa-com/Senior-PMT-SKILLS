@@ -2,6 +2,14 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## 2.6.0 — 2026-12-13
+
+Minor (validator fixes and a new check, from the 2026-12-13 audit; D44):
+- Validator no longer reports a false green: a positional PATH is now honoured (`validate.py .`, as ENTRY.md documents), and a missing directory, a bare `--root`, or an unknown argument exits 2 with a message. Before, `validate.py /nonexistent` validated this checkout and printed 17/17 PASS.
+- Validator check 18 added: secret-pattern scan over text files, and a stdlib-only import check for `bin/` and `validators/`. SECURITY.md and RULES_HINTS.md cited these guarantees as check #16, which did not implement them. Self-test seeds both (10 classes).
+- Check numbers corrected in SECURITY.md and RULES_HINTS.md (#13 dialog literals, #18 secrets, #12 branch fields); check and goal counts aligned (18 checks; 9 phase goals) in README EN/AR, CONTRIBUTING, GEMINI, RULES_HINTS.
+- README.ar.md header license corrected from GPL-3.0 to MIT (D31).
+
 ## 2.5.0 — 2026-12-13
 
 Minor (one rule added):

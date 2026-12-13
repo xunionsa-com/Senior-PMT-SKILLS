@@ -11,9 +11,9 @@ of user-supplied strings).
 
 ## Guarantees enforced by CI
 
-- No secrets, tokens, or credentials in any file (validator check #16).
-- No non-stdlib imports in shipped scripts (validator check #16).
-- No `alert`/`confirm`/`prompt`-style blocking calls (validator check #16).
+- No secrets, tokens, or credentials in any text file (validator check #18, pattern scan).
+- No non-stdlib imports in shipped scripts under `bin/` and `validators/` (validator check #18).
+- No `alert`/`confirm`/`prompt`-style blocking calls (validator check #13).
 
 ## Reporting a vulnerability
 

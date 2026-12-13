@@ -27,7 +27,7 @@ Python tools. A change is accepted when the validator is green and the change is
 Run all three checks from the repository root. They must pass:
 
 ```
-python3 validators/validate.py                  # 17 checks, exit 0
+python3 validators/validate.py                  # 18 checks, exit 0
 python3 validators/validate.py --self-test      # seeded violations must all be caught
 python3 bin/render_goal_prompt.py --check       # every goal renders
 ```

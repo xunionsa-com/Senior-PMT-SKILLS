@@ -14,17 +14,17 @@ file is Senior-PMT-SKILLS' own adapter and only describes this repo.
 | Tooling | Python 3, **standard library only** (`bin/`, `validators/`) — zero third-party dependencies |
 | VCS | git + GitHub; branches `feat/<goal-id>`; one goal = one branch = one PR |
 | CI | `.github/workflows/validate.yml` runs `validators/validate.py` on every PR |
-| Testing | `python3 validators/validate.py` (17 checks) + `--self-test` + `bin/render_goal_prompt.py --check` |
+| Testing | `python3 validators/validate.py` (18 checks) + `--self-test` + `bin/render_goal_prompt.py --check` |
 | Secrets | none required; no credentials, tokens, or network calls anywhere |
 
 ## Rule bindings (examples)
 
 - **GEN-04** (raw output evidence): paste full `validators/validate.py` stdout into the session log / PR body.
 - **DOD gates**: for this repo, "0 build errors" = validator exit 0; "tests pass" = self-test + render check green.
-- **IMP-04** (no alert/confirm/prompt): enforced by validator check #16 over all script files.
-- **SEC-01** (no secrets): enforced by validator check #16 secret-pattern scan.
+- **IMP-04** (no alert/confirm/prompt): enforced by validator check #13 over executable files.
+- **SEC-01** (no secrets): enforced by validator check #18 secret-pattern scan.
 - **DOC-05** (docs in same commit): CHANGELOG.md and docs/goals/ statuses updated in the same commit as the change.
-- **VCS-01**: branch name must equal `feat/<goal-id>` — enforced by validator check #9.
+- **VCS-01**: branch name must equal `feat/<goal-id>` — enforced by validator check #12 (goal branch fields).
 
 ## Adding a project-specific check
 
