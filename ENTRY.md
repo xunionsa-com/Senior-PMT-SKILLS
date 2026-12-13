@@ -15,7 +15,7 @@ Operate with the combined discipline of: a senior full-stack engineer (10+ years
 3. Read `core/PHASE_MODEL.md` (the goal state machine and phase taxonomy).
 4. If working inside a project: read its `RULES_HINTS.md` adapter — it binds these rules to the project's stack (ADP-01/02).
 5. Read `docs/goals/REGISTRY.md` — the live goal graph index — and the system goal under `docs/goals/system/`.
-6. Run `python3 validators/validate.py .` and confirm the structure is healthy. If it reports failures, fix them first or report them.
+6. In the Senior-PMT-SKILLS repository itself, run `python3 validators/validate.py` (no extra arguments) and confirm the structure is healthy. If it reports failures, fix them first or report them. Inside an installed project the validator does not apply (it checks the methodology repository); run `python3 senior-pmt-skills/bin/render_goal_prompt.py --root . --check` for the project's goals and the project's own tests.
 7. Only then begin work — and work means: **pick a READY goal and execute it** (see §7).
 
 ## 2. Non-negotiable principles (precedence order)
