@@ -2,6 +2,15 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## 2.2.0 — 2026-12-13
+
+Minor (new tooling and contributor documents; no rule ID or gate changed):
+- `bin/install_methodology.py`: stdlib-only installer. Copies the methodology into a project and creates pointer files only for verified host conventions (D24). Never overwrites; `--upgrade` replaces only the managed copy. Tested in a temporary project: dry-run, install, refusal on re-run, upgrade preserves the project's RULES_HINTS.md.
+- `CONTRIBUTING.md`: workflow, branch and commit rules, the three checks that must pass, scope rules, licensing of contributions.
+- `.github/ISSUE_TEMPLATE/`: bug report and feature request (generic; no personal data).
+- README (EN and AR): installer usage in step 1.
+- ADR D34 records the decision: no npm package (publishing is a human act), predecessor shims not carried over, known limit of the installed copy.
+
 ## 2.1.0 — 2026-12-13
 
 Minor (standard editions updated; rule UI-02 text changes its reference; no rule ID added or removed):
