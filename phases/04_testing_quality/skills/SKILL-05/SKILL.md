@@ -113,12 +113,12 @@ COMPATIBILITY:
 ├── Co-existence: Works alongside other products
 └── Interoperability: Exchanges information with other systems
 
-USABILITY:
+INTERACTION CAPABILITY:
 ├── Appropriateness Recognizability: Users recognize suitability
 ├── Learnability: Easy to learn
 ├── Operability: Easy to operate and control
 ├── User Error Protection: Protects against user errors
-├── User Interface Aesthetics: Pleasing UI
+├── User Engagement: Pleasing and engaging interaction
 └── Accessibility: Usable by people with disabilities
 
 RELIABILITY:
@@ -142,11 +142,18 @@ MAINTAINABILITY:
 ├── Testability: Easy to validate modifications
 └── Compliance: Adheres to standards
 
-PORTABILITY:
+FLEXIBILITY:
 ├── Adaptability: Adaptable to different environments
 ├── Installability: Easy to install/uninstall
 ├── Replaceability: Replaceable with other software
-└── Compliance: Adheres to portability standards
+└── Compliance: Adheres to flexibility standards
+
+SAFETY:
+├── Operational constraints: Safe behavior within defined limits
+├── Risk identification: Hazards are found and recorded
+├── Fail-safe: Safe state on failure
+├── Hazard warning: Users are warned of residual hazards
+└── Safe integration: Safe interaction with other systems
 ```
 
 ### 3.2 Quality Attribute Scenarios
