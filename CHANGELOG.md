@@ -2,6 +2,11 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## 2.6.0 — 2026-12-13
+
+Minor (reference document added; rule catalog unchanged):
+- `docs/references/development_monitoring_rules.md`: the Development Monitoring Rules (119 rules, v1.0 of 2026-08-12) imported unchanged as a reference document, at the owner's direction (D43). Its rules are not merged into `core/RULES.md` and carry no gate of their own.
+
 ## 2.5.0 — 2026-12-13
 
 Minor (one rule added):
