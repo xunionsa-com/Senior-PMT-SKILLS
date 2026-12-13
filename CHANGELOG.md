@@ -2,6 +2,31 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## 1.2.0 — 2026-12-13
+
+Minor (new templates and restored procedures; no rule IDs added or removed):
+- Restores the DOD-07 performance budget defaults to `adapters/RULES_HINTS.template.md` and `RULES_HINTS.md`.
+- New templates: `core/templates/TEMPLATE_completion_report.md` (gate table G1–G9, status vocabulary),
+  `core/templates/TEMPLATE_clarification_question.md` (COM-01 format), `core/templates/TEMPLATE_phase_artifact_index.md`
+  (canonical 16 artifacts), `phases/02_architecture_design/templates/` (spec artifact, behavioral models, architecture delta),
+  `phases/01_analysis_requirements/templates/TEMPLATE_nfr_qa.md`, `phases/05_security_defense/templates/TEMPLATE_security_baseline.md`,
+  `phases/03_implementation/templates/TEMPLATE_data_api_checklist.md`.
+- Adds a generated skill index to `docs/goals/REGISTRY.md` (ENTRY §9 pointed there but it was empty).
+- Corrects the overstated validator-14 claim in `core/AUTO_ACTIVATION.md`.
+- ADR D30 records the restore and lists open owner decisions (license, byline, activation routers, standards currency, installer, IDE shims).
+
+## 1.1.1 — 2026-12-13
+
+Patch (validator fixes, no rule or gate changes):
+- Generalization lint (check 10) accepts the canonical hyphenated author form
+  `Eng. Salah-Alssayani` in the attribution header. Commit 1ab6613 had turned CI red on `main`.
+- Rule-ID grammar accepts 2-letter families. The `UI` family (UI-01..UI-04) was silently
+  dropped by the catalog parser in `validators/validate.py` and `bin/render_goal_prompt.py`;
+  the catalog now parses as 77 rules across 13 families (was 73 across 12).
+- Verified: validator 16/16 PASS, self-test 7/7 seeded violations caught, renderer 35/35 OK.
+- Open (owner decision): the spelling of the author name is still mixed across headers
+  (`Salah Alssayani` in most files, `Salah-Alssayani` in README, AUTHORS, NOTICE).
+
 ## 1.1.0 — 2026-12-04
 
 Minor (first post-release increment on the v1.1.0 hardening track):

@@ -33,4 +33,4 @@ Implicit = automatic activation, not full-text injection. The renderer injects t
 
 ## Enforcement
 
-Validator check #14: execution evidence must cite the gates satisfied and phase-transition records must reference their AUTO_ACTIVATION entries. Absence of the binding in evidence = the work never happened.
+Validator check #14 verifies that every DONE or VERIFYING goal cites gate IDs or a file path in its Evidence section. It does not check the trigger map, skill names, or phase-transition references; those checks are not implemented. Until they are, the binding is a convention, not a machine guarantee (see docs/design-decisions D30).
