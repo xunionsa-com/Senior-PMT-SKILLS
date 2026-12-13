@@ -5,7 +5,7 @@ description: "Single unified entry point and meta-orchestrator for multi-agent S
 classification: CRITICAL — Meta-Orchestration Layer
 ---
 
-> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of **Senior-PMT-SKILLS**
+> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of **Senior-PMT-SKILLS**
 
 # Skill: Master Entry Orchestrator
 ## Version: 1.0.0

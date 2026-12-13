@@ -5,7 +5,7 @@ description: "Experimentation and A/B testing metrics skill. Use for hypothesis 
 classification: HIGH — Validation Layer
 ---
 
-> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of **Senior-PMT-SKILLS**
+> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of **Senior-PMT-SKILLS**
 
 # Skill: Experimentation, A/B Testing & Metrics-Driven Development
 ## Version: 1.0.0
