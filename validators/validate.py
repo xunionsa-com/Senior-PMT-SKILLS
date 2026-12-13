@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT,
 # Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of Senior-PMT-SKILLS
-"""validate.py — 16 mechanical repo checks + self-test. Green or it didn't happen.
+"""validate.py — 17 mechanical repo checks + self-test. Green or it didn't happen.
 
 Stdlib-only. No network. Exit 0 when all checks pass, 1 otherwise.
 
 Usage:
-  python3 validators/validate.py [--root PATH]   # run the 16 checks
+  python3 validators/validate.py [--root PATH]   # run the 17 checks
   python3 validators/validate.py --self-test     # seed violations into a temp copy; all must be caught
 """
 import os, re, shutil, subprocess, sys, tempfile
@@ -371,6 +371,39 @@ def c16_renderer_check(ctx):
     return (proc.returncode == 0, f"renderer --check: {last}")
 
 
+def c17_trigger_map(ctx):
+    """Every skill named in core/AUTO_ACTIVATION.md's trigger map must exist (D37)."""
+    path = os.path.join(ctx.root, "core", "AUTO_ACTIVATION.md")
+    if not os.path.isfile(path):
+        return (False, "core/AUTO_ACTIVATION.md missing")
+    skills = set()
+    for base in ("core/skills", "phases"):
+        bpath = os.path.join(ctx.root, base)
+        if not os.path.isdir(bpath):
+            continue
+        for dirpath, _d, files in os.walk(bpath):
+            if "SKILL.md" in files:
+                skills.add(os.path.basename(dirpath))
+    named, rows = set(), 0
+    for line in open(path, encoding="utf-8").read().splitlines():
+        if not line.startswith("|") or line.startswith("| Trigger") or set(line) <= set("|- "):
+            continue
+        cells = line.split("|")
+        if len(cells) < 4:
+            continue
+        rows += 1
+        for tok in re.split(r"\+|,", cells[2]):
+            name = re.sub(r"\(.*?\)", "", tok).strip().strip("`")
+            if name:
+                named.add(name)
+    if rows == 0:
+        return (False, "no trigger-map rows parsed from core/AUTO_ACTIVATION.md")
+    unknown = sorted(named - skills)
+    if unknown:
+        return (False, f"trigger map names unknown skills: {unknown}")
+    return (True, f"{rows} trigger rows; all {len(named)} named skills exist")
+
+
 CHECKS = [
     ("01 required files", c01_required_files),
     ("02 attribution headers", c02_attribution_headers),
@@ -388,6 +421,7 @@ CHECKS = [
     ("14 activation binding", c14_activation_binding),
     ("15 registry/version sync", c15_registry_version_sync),
     ("16 renderer check", c16_renderer_check),
+    ("17 trigger map skills", c17_trigger_map),
 ]
 
 
@@ -475,10 +509,16 @@ def self_test():
         open(p, "w").write(t + "\n[ghost](system/GOAL-SYS-ghost.md)\n")
     seed_and_expect_fail("broken relative link", m_link)
 
+    def m_trigger(dst):
+        p = os.path.join(dst, "core", "AUTO_ACTIVATION.md")
+        t = open(p, encoding="utf-8").read()
+        open(p, "w", encoding="utf-8").write(t.replace("cost-optimization-finops", "cost-optimization-ghost"))
+    seed_and_expect_fail("trigger map names unknown skill", m_trigger)
+
     if failures:
         print(f"\nself-test: {len(failures)} seeded violation(s) NOT caught: {failures}")
         return 1
-    print("\nself-test: all 7 seeded violation classes detected")
+    print("\nself-test: all 8 seeded violation classes detected")
     return 0
 
 
