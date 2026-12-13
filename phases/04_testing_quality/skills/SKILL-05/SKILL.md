@@ -119,7 +119,9 @@ INTERACTION CAPABILITY:
 ├── Operability: Easy to operate and control
 ├── User Error Protection: Protects against user errors
 ├── User Engagement: Pleasing and engaging interaction
-└── Accessibility: Usable by people with disabilities
+├── Inclusivity: Usable by people with the widest range of characteristics and abilities
+├── User Assistance: Help and support available to the user
+└── Self-descriptiveness: The product explains itself
 
 RELIABILITY:
 ├── Maturity: Frequency of failure
@@ -132,21 +134,21 @@ SECURITY:
 ├── Integrity: Protection from unauthorized modification
 ├── Non-repudiation: Actions traced to entity
 ├── Accountability: Actions traceable to responsible entity
-└── Authenticity: Proof of identity
+├── Authenticity: Proof of identity
+└── Resistance: Maintains operation under attack
 
 MAINTAINABILITY:
 ├── Modularity: Component changes minimize impact
 ├── Reusability: Assets usable in other systems
 ├── Analyzability: Easy to diagnose deficiencies
 ├── Modifiability: Easy to change
-├── Testability: Easy to validate modifications
-└── Compliance: Adheres to standards
+└── Testability: Easy to validate modifications
 
 FLEXIBILITY:
 ├── Adaptability: Adaptable to different environments
+├── Scalability: Handles growing or shrinking demand
 ├── Installability: Easy to install/uninstall
-├── Replaceability: Replaceable with other software
-└── Compliance: Adheres to flexibility standards
+└── Replaceability: Replaceable with other software
 
 SAFETY:
 ├── Operational constraints: Safe behavior within defined limits
