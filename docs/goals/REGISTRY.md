@@ -43,14 +43,14 @@ Dogfood graph (D12): this repository building itself. Statuses are law (GEN-03):
 
 ## Status summary
 
-- **BLOCKED:** 1
+- **BLOCKED:** 0
 - **BLOCKED-EXTERNAL:** 0
 - **DONE:** 30
 - **DRAFT:** 1
 - **IN_PROGRESS:** 2
 - **PENDING:** 1
 
-Total: 35 goals (1 system, 10 phase, 24 task).
+Total: 34 goals (1 system, 9 phase, 24 task).
 
 Skill locations: `core/skills/` (cross-phase) + `phases/NN_*/skills/` (colocated, per core/PHASE_MODEL.md §11).
 
