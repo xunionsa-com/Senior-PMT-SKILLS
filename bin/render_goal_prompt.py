@@ -31,7 +31,7 @@ RULES_MD = os.path.join(ROOT, "core", "RULES.md")
 AUTO_MD = os.path.join(ROOT, "core", "AUTO_ACTIVATION.md")
 HINTS_MD = os.path.join(ROOT, "RULES_HINTS.md")  # optional per-project adapter
 
-RULE_ID_RE = re.compile(r"^([A-Z]{3})-(\d{2})$")
+RULE_ID_RE = re.compile(r"^([A-Z]{2,3})-(\d{2})$")  # families are 2 (UI) or 3 letters
 GOAL_ID_RE = re.compile(r"^(GOAL-SYS|GOAL-P\d{2}|TASK-P\d{2}-\d{3})-[a-z0-9-]+$")
 STATUS_VALUES = {
     "DRAFT", "CHARTERED", "PENDING", "READY", "IN_PROGRESS",
@@ -88,7 +88,7 @@ def expand_gate_ids(raw_ids):
     """Expand gate entries: 'GEN-04' stays; 'DOD-01..06' expands to the range."""
     out = []
     for item in raw_ids:
-        m = re.match(r"^([A-Z]{3})-(\d{2})\.\.(\d{2})$", item)
+        m = re.match(r"^([A-Z]{2,3})-(\d{2})\.\.(\d{2})$", item)
         if m:
             fam, a, b = m.group(1), int(m.group(2)), int(m.group(3))
             out.extend(f"{fam}-{i:02d}" for i in range(a, b + 1))

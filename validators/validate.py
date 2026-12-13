@@ -14,14 +14,14 @@ import os, re, shutil, subprocess, sys, tempfile
 VERSION = "1.0.0"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-RULE_ID_RE = re.compile(r"^([A-Z]{3})-(\d{2})$")
-GATE_RANGE_RE = re.compile(r"^([A-Z]{3})-(\d{2})\.\.(\d{2})$")
+RULE_ID_RE = re.compile(r"^([A-Z]{2,3})-(\d{2})$")  # families are 2 (UI) or 3 letters
+GATE_RANGE_RE = re.compile(r"^([A-Z]{2,3})-(\d{2})\.\.(\d{2})$")
 GOAL_ID_RE = re.compile(r"^(GOAL-SYS|GOAL-P\d{2}|TASK-P\d{2}-\d{3})-[a-z0-9-]+$")
 STATUS_VALUES = {"DRAFT", "CHARTERED", "PENDING", "READY", "IN_PROGRESS",
                  "VERIFYING", "DONE", "BLOCKED", "BLOCKED-EXTERNAL", "FAILED", "RETIRED"}
 CLASS_VALUES = {"CRITICAL", "HIGH", "MEDIUM", "LOW"}
 HEADER_MARK = "**Senior-PMT-SKILLS**"  # matches EN + AR attribution headers
-AUTHOR_LINE = re.compile(r"^(> Author: Eng\. Salah Alssayani.*|> المؤلف:.*|# Author: Eng\. Salah Alssayani.*)")
+AUTHOR_LINE = re.compile(r"^(> Author: Eng\. Salah[ -]Alssayani.*|> المؤلف:.*|# Author: Eng\. Salah[ -]Alssayani.*)")  # accepts canonical hyphenated form (1ab6613) and legacy spaced form
 # forbidden dialog literals, built by concatenation so this file does not trip its own scan
 FORBIDDEN = [w + "(" for w in ("alert", "confirm", "prompt")]
 
