@@ -7,7 +7,7 @@
 Minor (new validator check; no rule ID or gate changed):
 - Validator check 17: every skill named in the activation trigger map (`core/AUTO_ACTIVATION.md`) must exist. Self-test gains a seeded violation (8 classes). ADR D37 records the single-router decision.
 - Check counts updated in CONTRIBUTING, GEMINI, README, and RULES_HINTS.
-- Host adapters: Cursor, GitHub Copilot, and Windsurf read the root AGENTS.md, so no separate shims are added (D37 section in `adapters/hosts/README.md`; D24).
+- Host adapters: Cursor, GitHub Copilot, and Windsurf read the root AGENTS.md, so no separate shims are added (see `adapters/hosts/README.md`; D24).
 - SKILL-05 quality model aligned to ISO/IEC 25010:2023 sub-characteristics (ADR D38). Partial verification is recorded in D38.
 
 ## 2.2.2 — 2026-12-13

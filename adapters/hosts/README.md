@@ -35,7 +35,7 @@ Xcode-integrated assistants, etc.) are served by `exports/` paste-bundles — sa
 single file, no installation.
 
 **Cursor, GitHub Copilot, and Windsurf** read the root `AGENTS.md` file, so they need no
-separate shim (D37 / D24). Each host's own file is also read where it exists:
+separate shim (D24). Each host's own file is also read where it exists:
 
 | Host | Reads | Source checked |
 |---|---|---|
