@@ -1,7 +1,7 @@
 ---
 name: SKILL-05
 version: 1.0.0
-description: "Quality assurance systems and metrics. Use when defining quality attributes, building QA processes, setting coverage/defect metrics, auditing quality gates, or institutionalizing continuous quality. Triggers: QA, quality metrics, defect density, coverage, quality gate, ISO 25010."
+description: "Quality assurance systems and metrics. Use when defining quality attributes, building QA processes, setting coverage/defect metrics, auditing quality gates, or institutionalizing continuous quality. Triggers: QA, quality metrics, defect density, coverage, quality gate, ISO/IEC 25010:2023."
 classification: HIGH
 domain: Quality Management, Process Improvement, Compliance
 level: Expert / Principal
@@ -54,7 +54,7 @@ QUALITY ASSURANCE STRATEGY
 │   └── Process compliance targets
 ├── 3. Quality Standards
 │   ├── ISO 9001 (Quality Management)
-│   ├── ISO 25010 (Software Quality)
+│   ├── ISO/IEC 25010:2023 (Software Quality)
 │   ├── IEEE 730 (Software QA Plans)
 │   └── Industry-specific (ISO 13485, ISO 27001, etc.)
 ├── 4. QA Processes
@@ -95,7 +95,7 @@ QUALITY ASSURANCE STRATEGY
 
 ---
 
-## 3. QUALITY ATTRIBUTES (ISO 25010)
+## 3. QUALITY ATTRIBUTES (ISO/IEC 25010:2023)
 
 ### 3.1 Product Quality Model
 ```
@@ -377,7 +377,7 @@ ISO 9001: Quality Management Systems
 ├── Evidence-based decisions
 └── Relationship management
 
-ISO 25010: Systems and Software Quality
+ISO/IEC 25010:2023: Systems and Software Quality
 ├── (See Section 3.1 above)
 
 ISO 27001: Information Security Management

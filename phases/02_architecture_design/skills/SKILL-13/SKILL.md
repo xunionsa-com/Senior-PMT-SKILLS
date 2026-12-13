@@ -219,7 +219,7 @@ COMMON REGION: Elements in same container are related
 
 ---
 
-## 4. ACCESSIBILITY (WCAG 2.1)
+## 4. ACCESSIBILITY (WCAG 2.2)
 
 ### 4.1 WCAG Principles (POUR)
 ```

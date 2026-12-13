@@ -156,7 +156,7 @@ Before delivering any solution, verify:
 - [ ] Code follows team standards and is review-ready
 - [ ] Documentation is complete for users, operators, and maintainers
 - [ ] Performance, scalability, and reliability are addressed
-- [ ] Accessibility (WCAG 2.1 AA minimum) is verified
+- [ ] Accessibility (WCAG 2.2 AA minimum) is verified
 - [ ] Internationalization (i18n) and localization (l10n) are considered
 - [ ] Monitoring, logging, and alerting are planned
 
@@ -166,7 +166,7 @@ Before delivering any solution, verify:
 - [ ] Data encryption (at rest and in transit)
 - [ ] Secure dependency management
 - [ ] Secrets management
-- [ ] API security (rate limiting, CORS, OWASP Top 10)
+- [ ] API security (rate limiting, CORS, OWASP Top 10:2025)
 - [ ] Infrastructure security (least privilege, network segmentation)
 - [ ] Incident response plan
 

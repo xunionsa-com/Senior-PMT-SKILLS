@@ -331,7 +331,7 @@ COMPLIANCE:
 ### 5.3 Usability Requirements
 ```
 ACCESSIBILITY:
-├── WCAG 2.1 Level AA compliance
+├── WCAG 2.2 Level AA compliance
 ├── Screen reader compatible
 ├── Keyboard navigation for all functions
 ├── Color contrast: 4.5:1 minimum
