@@ -8,7 +8,18 @@
 - Added: self-test seeds a committed secret and a non-stdlib import, and asserts the two CLI misuse cases fail (12 seeded classes, including a PGP private key block and a token disguised by a comment, + 2 CLI cases).
 - Changed: `bin/render_goal_prompt.py --root <project>` renders a project's own `docs/goals/`; the installer now copies the renderer into `<target>/senior-pmt-skills/bin/`. ENTRY.md step 6 no longer tells projects to run the repository validator.
 - Fixed: README.ar.md header said GPL-3.0; the license is MIT (the footer already said so).
-- VERSION is not bumped here because PR #9 is still open and main is now 2.4.1; the release number is set when both land.
+- VERSION is not bumped here because PR #9 is still open and main is now 2.4.3; the release number is set when both land.
+
+## 2.4.3 — 2026-12-13
+
+Patch (verification record only):
+- Windsurf source adopted by owner decision: docs.devin.ai (docs.windsurf.com redirects there). Its page does not mention AGENTS.md, so the adapter note no longer relies on it for Windsurf (`adapters/hosts/README.md`, D42).
+- Cursor remains unverified.
+
+## 2.4.2 — 2026-12-13
+
+Patch (verification record only):
+- D42 updated: WCAG 2.2 Level AA wording confirmed verbatim from the W3C Understanding page. Cursor and Windsurf remain unverified: their documentation URLs redirect to other domains.
 
 ## 2.4.1 — 2026-12-13
 
