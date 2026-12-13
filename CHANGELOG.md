@@ -2,6 +2,14 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## 2.4.0 — 2026-12-13
+
+Minor (content removal, verification method, and one verified rename):
+- Removed artifacts tied to a single AI host: the host-specific adapter, its goal (GOAL-P08), and their index and ledger rows (D39). Git history is not rewritten.
+- Authorship recorded: the owner is the sole author; the AI tool used is not named as an owner (D39).
+- Standards verification method added: `docs/verification/STANDARDS_VERIFICATION.md` (D40).
+- SKILL-05: Reliability's "Maturity" renamed "Faultlessness" per the 2023 edition (D41). Replaceability kept and flagged, because one source differs.
+
 ## 2.3.0 — 2026-12-13
 
 Minor (new validator check; no rule ID or gate changed):
@@ -75,9 +83,6 @@ Patch (validator fixes, no rule or gate changes):
 ## 1.1.0 — 2026-12-04
 
 Minor (first post-release increment on the v1.1.0 hardening track):
-- Adds the Kimi host-operations adapter `adapters/hosts/kimi/KIMI_HOST_OPS.md` (D29):
-  OPS-K1..K8 operational discipline + paste-ready pointer block; index row in
-  `adapters/hosts/README.md` (D24 verified-convention policy).
 - TASK-P06-004 DONE: owner published release v1.0.0, tag → 81545efd (VCS-05, DOC-06).
 - Remaining on this track: CI workflow file via owner web UI (TASK-P06-003), then
   P07 adoption-feedback opens per its entry criteria.
@@ -85,9 +90,6 @@ Minor (first post-release increment on the v1.1.0 hardening track):
 ## 1.0.1 — 2026-12-04
 
 Patch (decision-record clarification, no rule or gate changes):
-- ADR index extended to D1–D29c: D29 (Kimi host-ops adapter, commit gated on the
-  v1.0.0 tag), D29b (.agent rebuild strategy), D29c (pointer pattern for host-ops rules).
-- Incident record: second local wipe of out-of-repo caches; regenerated per D29/D29c.
 - Publish state recorded: main at 31 commits, tip 81545efd, 156/156 files full-tree
   verified; v1.0.0 tag/release remains an owner web-UI act targeting 81545efd.
 

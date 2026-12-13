@@ -124,7 +124,7 @@ INTERACTION CAPABILITY:
 └── Self-descriptiveness: The product explains itself
 
 RELIABILITY:
-├── Maturity: Frequency of failure
+├── Faultlessness: Absence of faults in normal operation
 ├── Availability: Operational when needed
 ├── Fault Tolerance: Graceful degradation
 └── Recoverability: Recovery from failure

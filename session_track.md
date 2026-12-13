@@ -2,7 +2,7 @@
 
 # session_track.md — resume state (SES-02)
 
-**Read this first in any new session** (with the Kimi project memory, per D28).
+**Read this first in any new session.**
 
 ## Current state
 
@@ -23,7 +23,6 @@
 
 ## Push machinery
 
-State lives in `/mnt/agents/work/push_progress.json` + `/mnt/agents/work/push_batches.json`
 (regenerated after the wipe). Loop per batch: read each file fresh from disk → print in
 chunks ≤ 9500 chars → verify seams → GitHub `push_files` (one commit per batch, ≤ 46KB JSON
 payload, alphabetical) → update progress. Never emit file content from memory of earlier
@@ -38,8 +37,7 @@ output — re-read from disk. **Never push `.github/workflows/validate.yml`** (4
 
 ## Standing constraints (binding)
 
-- Kimi plugin `senior-dev-stack` v2.0.0: HOLD until the owner's separate explicit go (D6 / GOAL-P08).
-- Deprecation notices + archiving the 3 old repos: human acts (L6), after plugin v2.0.0 (GOAL-P09).
+- Deprecation notices + archiving the 3 old repos: human acts (L6), as tracked in GOAL-P09.
 - Attribution only in LICENSE/AUTHORS/NOTICE/headers (D25).
 - Never fake completion — BLOCKED with raw evidence is a valid status (GEN-03).
 - Report Done / Remaining / Next (AUD-04).
@@ -47,8 +45,7 @@ output — re-read from disk. **Never push `.github/workflows/validate.yml`** (4
 ## Resume prompt (paste into a new session)
 
 ```
-Resume Senior-PMT-SKILLS. Read the Kimi project memory (areas/senior-pmt-skills) and
-/mnt/agents/output/Senior-PMT-SKILLS/session_track.md, then continue the current task board.
+Resume Senior-PMT-SKILLS. Read session_track.md and continue the current task board.
 Publish is COMPLETE (2026-12-04, full-tree verified); remaining work is P07+ and owner-only
 external acts (CI workflow file, v1.0.0 tag). If the local tree is missing: re-seed from
 GitHub main (tarball), run the validator, continue from session_track.md.
@@ -62,32 +59,20 @@ GitHub main (tarball), run the validator, continue from session_track.md.
 - Full-tree verification (`GET /git/trees/main?recursive=1`, truncated=false): all 156 remote blob SHAs == local disk; only local-only file = deferred `.github/workflows/validate.yml`.
 - Goal flips (in the status commit, D27): TASK-P06-001 DONE, TASK-P06-002 DONE, TASK-P06-004 BLOCKED-EXTERNAL (no tag/release tool in the agent surface), GOAL-P06 DONE; REGISTRY.md regenerated (DONE 28, BLOCKED-EXTERNAL 2, BLOCKED 1, DRAFT 2, IN_PROGRESS 1, PENDING 1).
 - GitHub detects GPL-3.0 (`license.key = gpl-3.0`).
-- `/mnt/agents/work/push_progress.json`: `next_batch_index=20`, `last_commit=3919989c5d09035277ae100f218c4b0dd81bcd80`, pushed_this_recovery = 130 files (publish machinery now idle).
 - Owner acts remaining: (1) add `.github/workflows/validate.yml` via GitHub web UI (TASK-P06-003); (2) create `v1.0.0` tag + release on `main` via GitHub web UI, notes citing the 1.0.0 CHANGELOG entry (TASK-P06-004).
-- Next phase: P07 adoption_feedback (DRAFT). Standing: plugin v2.0.0 HOLD (D6); old-repo archive NOT authorized (L6).
-- Env notes: `sha1sum` NOT installed — use `python3 -c "import hashlib;…"`. IPython tool runs UNPRIVILEGED (cannot write root-owned /mnt/agents/work files) — update progress JSON via `shell` python3. GitHub MCP push_files is the push path (git push has no creds; clone fails on HTTP/2 — tarballs via codeload + curl --http1.1 work for reads).
 - Lesson: avoid staging loops — read fresh, print in ≤9500-char chunks only if needed for transcription, push immediately, verify, record. And: never push partial content — a truncated push needs an immediate corrective commit + re-verification (batch 20 incident).
 
 ---
 
-## LATEST STATE — 2026-12-04 (post-publish session: decision record D29 family)
 
-- **Design spec:** DRAFT v4 consolidated at `/mnt/agents/output/goal-driven-engineering-os-design-spec.md` — now covers D1–D29c + publish-complete outcome (§10) + open items (§14).
-- **Decision log mirrored:** `docs/design-decisions/README.md` extended with D29 / D29b / D29c rows + second-wipe follow-up note; VERSION 1.0.0 → **1.0.1** (patch — decision-record clarification, META_RULES #3) + CHANGELOG 1.0.1 entry, same commit (D27). Validator 16/16 PASS before push.
-- **D29 adapter commit SKIPPED:** remote has NO tags (`list_tags` → `[]`) — v1.0.0 tag not yet created by owner; `adapters/hosts/kimi/KIMI_HOST_OPS.md` commit remains gated on the tag (D29).
-- **Wipe recovery (D29/D29c):** `/home/kimi/.agent` and `/mnt/agents/output/kimi-host-ops-rules.md` were wiped again; both regenerated from the decision record this session.
 - **P07 adoption_feedback: NOT opened (GEN-03).** Entry criteria (`phases/07_*/entry.md`): "Release live" ✓ (publish complete) but "Observability stack wired (LOG-01..04)" ✗ — CI validator deferred (TASK-P06-003 BLOCKED-EXTERNAL). GOAL-P07 stays DRAFT until the workflow file lands.
-- **OWNER ACTS (updated):** (1) add `.github/workflows/validate.yml` via web UI; (2) create `v1.0.0` tag/release via web UI — **target commit `81545efd`** (publish-complete tree, VERSION=1.0.0); main tip now carries 1.0.1 decision-record changes. After the tag exists, the D29 host-ops adapter commit unblocks.
 
 ---
 
-## LATEST STATE — 2026-12-04 (v1.0.0 tagged; D29 adapter landed; 1.1.0)
 
 - **TASK-P06-004 DONE:** owner published release "v1.0.0 — Initial release"; tag `v1.0.0` → `81545efd8dfb2f4c591d78c8e512587d0ee4588e` verified via list_tags (VCS-05, DOC-06). REGISTRY: DONE 29 / BLOCKED-EXTERNAL 1.
-- **D29 adapter committed:** `adapters/hosts/kimi/KIMI_HOST_OPS.md` (generalized OPS-K1..K8 + pointer block) + index row in `adapters/hosts/README.md` — gate lifted by the tag existing.
 - **VERSION 1.0.1 → 1.1.0** + CHANGELOG 1.1.0 entry, same commit (D27; minor — new adapter on the v1.1.0 hardening track). Validator 16/16 PASS before push.
 - **Still external:** `.github/workflows/validate.yml` via owner web UI (TASK-P06-003). Once it lands and the Actions run is green: open GOAL-P07 (entry criteria then fully met) — status flip + REGISTRY regen, own commit.
-- Standing holds: plugin v2.0.0 HOLD (D6); old-repo archiving NOT authorized (L6).
 
 ---
 
@@ -97,4 +82,3 @@ GitHub main (tarball), run the validator, continue from session_track.md.
 - **GOAL-P07 OPENED** (DRAFT → IN_PROGRESS): both entry criteria now hold — release live (v1.0.0 @ `81545efd`) + observability wired (validator CI green on main).
 - **REGISTRY regen:** DONE 30 / BLOCKED-EXTERNAL 0 / DRAFT 1 / IN_PROGRESS 2 / BLOCKED 1 / PENDING 1. EXTERNAL_DEPS: TASK-P06-003 RESOLVED. **Zero external blocks remain on the graph.**
 - **No owner acts pending.** VERSION stays 1.1.0 (operational flips only, per status-commit precedent). Validator 16/16 PASS before push.
-- Standing holds: plugin v2.0.0 HOLD (D6); old-repo archiving NOT authorized (L6).

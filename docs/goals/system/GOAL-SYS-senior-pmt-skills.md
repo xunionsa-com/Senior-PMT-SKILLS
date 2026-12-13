@@ -37,7 +37,6 @@ Dogfood graph: this repository building itself (D12). Constraints: ENTRY.md proh
 - Public GPL-3.0 publish to GitHub with v1.0.0 tag
 
 **Out of scope:**
-- Kimi plugin v2.0.0 packaging (P08, separate go per D6)
 - Archival of the 3 old repos (P09, human act per L6)
 - CI workflow file push (deferred: token lacks workflow scope)
 
@@ -45,7 +44,7 @@ Dogfood graph: this repository building itself (D12). Constraints: ENTRY.md proh
 
 - Design spec DRAFT v4 (goal-driven-engineering-os-design-spec.md)
 - Source repos (3) as raw material
-- Decision record D1–D28, launch settings L1–L7
+- Decision record D1–D38, launch settings L1–L7
 
 ## Deliverables
 
