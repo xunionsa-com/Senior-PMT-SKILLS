@@ -109,7 +109,7 @@ Severity: **CRITICAL** = blocks completion · **HIGH** = pass or justify in writ
 | ID | Sev | Rule | Verification |
 |---|---|---|---|
 | UI-01 | HIGH | All UI conforms to HCI metrics & guidance; usability heuristics reviewed per phase. | `uiux-<phase>.md` checklist. |
-| UI-02 | HIGH | Accessibility: WCAG 2.1 AA — keyboard navigation, focus management, ARIA labels, contrast, screen-reader paths. | Axe/Lighthouse audit = 0 serious violations. |
+| UI-02 | HIGH | Accessibility: WCAG 2.2 AA — keyboard navigation, focus management, ARIA labels, contrast, screen-reader paths. | Axe/Lighthouse audit = 0 serious violations. |
 | UI-03 | MEDIUM | Internationalization-ready: no hardcoded strings; RTL support where required by the system spec. | i18n lint + RTL screenshot pass. |
 | UI-04 | MEDIUM | Responsive across the system's supported breakpoints. | Visual test matrix. |
 

@@ -22,7 +22,7 @@ classification: CRITICAL — Foundation Layer
 
 **Success Criteria:**
 - Zero ambiguity in the final artifact set.
-- All quality attributes (ISO 25010) explicitly addressed.
+- All quality attributes (ISO/IEC 25010:2023) explicitly addressed.
 - Security posture defined before a single line of code is written.
 - Testing strategy covers shift-left, shift-right, and chaos dimensions.
 - Every deliverable is traceable to a requirement or architectural decision.
@@ -120,7 +120,7 @@ Phase 4: Artifact Generation
 - **Information Architecture:** Navigation structure, content hierarchy.
 - **Wireframe Descriptions:** Key screens with layout rationale (textual specification sufficient for AI generation).
 - **Design System:** Color palette, typography, spacing grid, component library reference.
-- **Accessibility:** WCAG 2.1 AA/AAA compliance plan, screen reader support, keyboard navigation.
+- **Accessibility:** WCAG 2.2 AA/AAA compliance plan, screen reader support, keyboard navigation.
 - **Responsive Strategy:** Breakpoints, mobile-first vs desktop-first rationale.
 
 ### 3.5 Security Architecture
@@ -133,7 +133,7 @@ Phase 4: Artifact Generation
 - **Vulnerability Management:** SAST, DAST, SCA, dependency scanning, container scanning.
 - **Incident Response:** Detection, containment, eradication, recovery, post-mortem process.
 
-### 3.6 Quality Attributes (ISO 25010)
+### 3.6 Quality Attributes (ISO/IEC 25010:2023)
 For EACH attribute, define: **Target**, **Measurement Method**, **Architecture Tactic**, **Validation Test**.
 
 | Attribute | Target | Tactic | Validation |
