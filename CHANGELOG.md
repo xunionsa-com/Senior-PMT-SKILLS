@@ -2,6 +2,12 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## 2.2.2 — 2026-12-13
+
+Patch (attribution text only):
+- AUTHORS: ownership lists the owner only. The AI co-authorship line is removed, and the owner's name uses the spelling chosen in D35.
+- ADR D36 records the change.
+
 ## 2.2.1 — 2026-12-13
 
 Patch (attribution text only; no rule, gate, or behavior change):
