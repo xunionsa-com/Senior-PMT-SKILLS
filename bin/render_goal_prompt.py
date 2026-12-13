@@ -256,8 +256,18 @@ def main(argv=None):
     ap.add_argument("--phase", help="phase number, e.g. 03 — render all its goals")
     ap.add_argument("--check", action="store_true", help="render every goal; exit 1 on any failure")
     ap.add_argument("--list", action="store_true", help="list all goal IDs")
+    ap.add_argument("--root", help="project root holding docs/goals/ (default: this checkout); "
+                    "rules and skills still come from this checkout")
     ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
     args = ap.parse_args(argv)
+
+    if args.root:
+        global ROOT, GOALS_DIR, HINTS_MD
+        root = os.path.abspath(args.root)
+        if not os.path.isdir(os.path.join(root, "docs", "goals")):
+            print(f"ERROR: {root} has no docs/goals/ directory", file=sys.stderr)
+            return 2
+        ROOT, GOALS_DIR, HINTS_MD = root, os.path.join(root, "docs", "goals"), os.path.join(root, "RULES_HINTS.md")
 
     try:
         index = load_goals()

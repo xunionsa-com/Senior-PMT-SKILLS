@@ -2,6 +2,14 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## Unreleased — validator false-pass and security-check fixes
+- Fixed: `validators/validate.py` reported 17/17 PASS for a stray positional argument or a missing `--root` (it silently validated itself). Arguments are now parsed strictly; unknown arguments and a non-directory `--root` exit non-zero.
+- Added: check #18 secret scan (high-confidence token shapes) and check #19 stdlib-only imports. SECURITY.md and RULES_HINTS.md cited a secret scan as #16 that did not exist; they now cite the real checks (#13, #18, #19).
+- Added: self-test seeds a committed secret and a non-stdlib import, and asserts the two CLI misuse cases fail (10 seeded classes + 2 CLI cases).
+- Changed: `bin/render_goal_prompt.py --root <project>` renders a project's own `docs/goals/`; the installer now copies the renderer into `<target>/senior-pmt-skills/bin/`. ENTRY.md step 6 no longer tells projects to run the repository validator.
+- Fixed: README.ar.md header said GPL-3.0; the license is MIT (the footer already said so).
+- VERSION is not bumped here because PR #9 (2.5.0) is still open; the release number is set when both land.
+
 ## 2.4.0 — 2026-12-13
 
 Minor (content removal, verification method, and one verified rename):

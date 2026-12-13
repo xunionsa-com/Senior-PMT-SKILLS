@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT,
 # Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of Senior-PMT-SKILLS
-"""validate.py — 17 mechanical repo checks + self-test. Green or it didn't happen.
+"""validate.py — 19 mechanical repo checks + self-test. Green or it didn't happen.
 
 Stdlib-only. No network. Exit 0 when all checks pass, 1 otherwise.
 
 Usage:
-  python3 validators/validate.py [--root PATH]   # run the 17 checks
+  python3 validators/validate.py [--root PATH]   # run the 19 checks (PATH must exist)
   python3 validators/validate.py --self-test     # seed violations into a temp copy; all must be caught
 """
-import os, re, shutil, subprocess, sys, tempfile
+import argparse, ast, os, re, shutil, subprocess, sys, tempfile
 
 VERSION = "1.0.0"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -404,6 +404,59 @@ def c17_trigger_map(ctx):
     return (True, f"{rows} trigger rows; all {len(named)} named skills exist")
 
 
+# Secret patterns: high-confidence token shapes only, so the scan stays quiet on prose.
+SECRET_PATTERNS = [
+    ("aws access key", re.compile(r"AKIA[0-9A-Z]{16}")),
+    ("github token", re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,})")),
+    ("private key block", re.compile(r"-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----")),
+    ("slack token", re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}")),
+    ("openai/anthropic key", re.compile(r"\bsk-(?:ant-)?[A-Za-z0-9_-]{32,}")),
+    ("assigned secret", re.compile(r"(?i)\b(?:api[_-]?key|secret|password|passwd|token)\s*[:=]\s*['\"][A-Za-z0-9/+_=-]{16,}['\"]")),
+]
+SECRET_SCAN_SKIP_EXT = (".png", ".jpg", ".jpeg", ".gif", ".ico", ".pdf", ".zip")
+
+def c18_secret_scan(ctx):
+    hits = []
+    for rel in rel_files(ctx.root):
+        if rel.endswith(SECRET_SCAN_SKIP_EXT):
+            continue
+        try:
+            text = open(os.path.join(ctx.root, rel), encoding="utf-8").read()
+        except (UnicodeDecodeError, OSError):
+            continue
+        for label, rx in SECRET_PATTERNS:
+            for m in rx.finditer(text):
+                line = text.count("\n", 0, m.start()) + 1
+                if "SECRET_PATTERNS" in text.splitlines()[line - 1] or "re.compile" in text.splitlines()[line - 1]:
+                    continue
+                hits.append(f"{rel}:{line} {label}")
+    return (not hits, f"possible secrets: {hits[:5]}" if hits else
+            "no secret-shaped tokens in any tracked file")
+
+def c19_stdlib_only(ctx):
+    stdlib = getattr(sys, "stdlib_module_names", None)
+    if stdlib is None:
+        return (False, "python >= 3.10 required for the stdlib-only check")
+    bad = []
+    for rel in rel_files(ctx.root, exts=(".py",)):
+        try:
+            tree = ast.parse(open(os.path.join(ctx.root, rel), encoding="utf-8").read(), rel)
+        except SyntaxError as e:
+            bad.append(f"{rel}: syntax error {e.msg}")
+            continue
+        for node in ast.walk(tree):
+            names = []
+            if isinstance(node, ast.Import):
+                names = [a.name for a in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                names = [node.module]
+            for n in names:
+                if n.split(".")[0] not in stdlib:
+                    bad.append(f"{rel}:{node.lineno} {n}")
+    return (not bad, f"non-stdlib imports: {bad[:5]}" if bad else
+            "all shipped scripts import the standard library only")
+
+
 CHECKS = [
     ("01 required files", c01_required_files),
     ("02 attribution headers", c02_attribution_headers),
@@ -422,6 +475,8 @@ CHECKS = [
     ("15 registry/version sync", c15_registry_version_sync),
     ("16 renderer check", c16_renderer_check),
     ("17 trigger map skills", c17_trigger_map),
+    ("18 secret scan", c18_secret_scan),
+    ("19 stdlib-only scripts", c19_stdlib_only),
 ]
 
 
@@ -515,18 +570,51 @@ def self_test():
         open(p, "w", encoding="utf-8").write(t.replace("cost-optimization-finops", "cost-optimization-ghost"))
     seed_and_expect_fail("trigger map names unknown skill", m_trigger)
 
+    def m_secret(dst):
+        p = os.path.join(dst, "phases", "03_implementation", "entry.md")
+        t = open(p, encoding="utf-8").read()
+        open(p, "w", encoding="utf-8").write(t + "\naws key: AKIA" + "ABCDEFGHIJKLMNOP\n")
+    seed_and_expect_fail("secret-shaped token committed", m_secret)
+
+    def m_import(dst):
+        p = os.path.join(dst, "bin", "render_goal_prompt.py")
+        t = open(p, encoding="utf-8").read()
+        open(p, "w", encoding="utf-8").write("import requests\n" + t)
+    seed_and_expect_fail("non-stdlib import in a shipped script", m_import)
+
+    # the CLI must never report green for a root it did not validate
+    with tempfile.TemporaryDirectory() as tmp:
+        missing = os.path.join(tmp, "does-not-exist")
+        for label, args in (("nonexistent --root", ["--root", missing]),
+                            ("stray positional argument", [missing])):
+            try:
+                code = main(args)
+            except SystemExit as e:
+                code = e.code
+            if code == 0:
+                print(f"FAIL self-test: {label} returned exit 0")
+                failures.append(label)
+            else:
+                print(f"PASS self-test: {label} rejected (exit {code})")
+
     if failures:
         print(f"\nself-test: {len(failures)} seeded violation(s) NOT caught: {failures}")
         return 1
-    print("\nself-test: all 8 seeded violation classes detected")
+    print("\nself-test: all 10 seeded violation classes detected; 2 CLI misuse cases rejected")
     return 0
 
 
 def main(argv=None):
-    argv = argv or sys.argv[1:]
-    if "--self-test" in argv:
+    ap = argparse.ArgumentParser(description="Validate the Senior-PMT-SKILLS repository structure.")
+    ap.add_argument("--root", help="repository root to validate (default: this checkout)")
+    ap.add_argument("--self-test", action="store_true", help="seed violations into a temp copy")
+    args = ap.parse_args(sys.argv[1:] if argv is None else argv)  # unknown args exit 2, never green
+    if args.self_test:
         return self_test()
-    root = os.path.abspath(argv[argv.index("--root") + 1]) if "--root" in argv else ROOT
+    root = os.path.abspath(args.root) if args.root else ROOT
+    if not os.path.isdir(root):
+        print(f"ERROR: --root {root} is not a directory; nothing validated", file=sys.stderr)
+        return 2
     return 0 if run(root) else 1
 
 

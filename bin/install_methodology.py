@@ -6,8 +6,8 @@
 Stdlib-only. No network. Writes only inside the target directory. No package install (D34).
 
 What it does:
-  1. Copies the methodology sources (core/, phases/, adapters/, ENTRY.md, VERSION)
-     into <target>/senior-pmt-skills/.
+  1. Copies the methodology sources (core/, phases/, adapters/, ENTRY.md, VERSION) and the
+     goal renderer (bin/render_goal_prompt.py) into <target>/senior-pmt-skills/.
   2. Creates <target>/RULES_HINTS.md from adapters/RULES_HINTS.template.md, if absent (ADP-01).
   3. Creates AGENTS.md, CLAUDE.md, GEMINI.md pointer files, if absent. These are the only host
      conventions this repository verifies (D24). Nothing else is written.
@@ -15,8 +15,10 @@ What it does:
 What it never does:
   - Overwrite an existing RULES_HINTS.md or host pointer file.
   - Write outside the target directory.
-  - Copy bin/ or validators/. Your project keeps its own goals; run the validator from the
-    Senior-PMT-SKILLS checkout, not from the installed copy.
+  - Copy validators/ or the installer. validate.py checks the methodology repository itself,
+    not a project. In a project, render your own goals with
+    `python3 senior-pmt-skills/bin/render_goal_prompt.py --root . --check`
+    (needs <project>/docs/goals/) and rely on the project's own tests and CI.
 
 Usage:
   python3 bin/install_methodology.py --target <project-dir> [--dry-run] [--upgrade]
@@ -32,7 +34,7 @@ import sys
 SRC_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANAGED = "senior-pmt-skills"
 TREE_DIRS = ["core", "phases", "adapters"]
-TREE_FILES = ["ENTRY.md", "VERSION"]
+TREE_FILES = ["ENTRY.md", "VERSION", os.path.join("bin", "render_goal_prompt.py")]
 TEMPLATE = os.path.join("adapters", "RULES_HINTS.template.md")
 HOST_FILES = {
     "AGENTS.md": "AGENTS.md-compatible hosts",
@@ -76,6 +78,7 @@ def apply_plan(target, plan):
             for d in TREE_DIRS:
                 shutil.copytree(os.path.join(SRC_ROOT, d), os.path.join(path, d), ignore=IGNORE)
             for f in TREE_FILES:
+                os.makedirs(os.path.dirname(os.path.join(path, f)) or path, exist_ok=True)
                 shutil.copy2(os.path.join(SRC_ROOT, f), os.path.join(path, f))
         elif action == "create" and os.path.basename(path) == "RULES_HINTS.md":
             shutil.copy2(os.path.join(SRC_ROOT, TEMPLATE), path)

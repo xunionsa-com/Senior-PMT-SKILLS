@@ -11,9 +11,11 @@ of user-supplied strings).
 
 ## Guarantees enforced by CI
 
-- No secrets, tokens, or credentials in any file (validator check #16).
-- No non-stdlib imports in shipped scripts (validator check #16).
-- No `alert`/`confirm`/`prompt`-style blocking calls (validator check #16).
+- No secret-shaped tokens (cloud keys, GitHub/Slack/model API tokens, private key blocks,
+  quoted secrets assigned to key/secret/password/token names) in any file (validator check #18).
+  Pattern-based: it catches common token shapes, not every possible secret.
+- No non-stdlib imports in shipped scripts (validator check #19).
+- No `alert`/`confirm`/`prompt`-style blocking calls (validator check #13).
 
 ## Reporting a vulnerability
 
