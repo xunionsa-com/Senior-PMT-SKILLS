@@ -1,6 +1,13 @@
-> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of **Senior-PMT-SKILLS**
+> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of **Senior-PMT-SKILLS**
 
 # Changelog — Senior-PMT-SKILLS
+
+## 2.0.0 — 2026-12-13
+
+Major (license change; no rule ID or gate changed):
+- Repository relicensed from GPL-3.0 to MIT (decision D31). Updates LICENSE, NOTICE, README (EN and AR), AUTHORS, and the license line in every file header.
+- Releases 1.0.0 through 1.2.0 remain GPL-3.0 and are not changed.
+- NOTICE rewritten as a lineage record. The source MIT LICENSE files spell the holder "Allsayani"; this repository uses "Alssayani" per the owner's choice. Review before publishing.
 
 ## 1.2.0 — 2026-12-13
 

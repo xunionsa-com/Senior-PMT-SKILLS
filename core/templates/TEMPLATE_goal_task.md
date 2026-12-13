@@ -1,4 +1,4 @@
-> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of **Senior-PMT-SKILLS**
+> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of **Senior-PMT-SKILLS**
 
 # YAML frontmatter (restricted subset: scalars, [inline lists], true/false, null).
 # Keep IDs stable forever; retired IDs are never reused (META_RULES #5).

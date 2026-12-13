@@ -5,7 +5,7 @@ description: "Multi-agent analysis and SDLC planning orchestrator. Use during re
 classification: CRITICAL — Foundation Layer
 ---
 
-> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of **Senior-PMT-SKILLS**
+> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of **Senior-PMT-SKILLS**
 
 # Skill: Project Analysis & Planning Orchestrator
 ## Version: 1.0.0

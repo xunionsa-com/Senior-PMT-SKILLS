@@ -5,7 +5,7 @@ description: "Parallel multi-agent implementation orchestrator. Use to fan out c
 classification: CRITICAL — Execution Layer
 ---
 
-> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of **Senior-PMT-SKILLS**
+> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of **Senior-PMT-SKILLS**
 
 # Skill: Parallel Multi-Agent Implementation Orchestrator
 ## Version: 1.0.0

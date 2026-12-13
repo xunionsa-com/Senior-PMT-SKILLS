@@ -1,4 +1,4 @@
-> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: GPL-3.0 · Part of **Senior-PMT-SKILLS**
+> Author: Eng. Salah Alssayani — Taizz University, Alsaeed Faculty of Engineering & IT, Dept. of Software Engineering, Taizz, Yemen · License: MIT · Part of **Senior-PMT-SKILLS**
 
 # Design Decisions — ADR Index (D1–D29c) + Launch Settings (L1–L7)
 
@@ -30,6 +30,7 @@ Format per amendment (META_RULES #1): context → options → decision → conse
 | D29b | `.agent` rebuild strategy: skip the legacy three-repo rebuild (upstream gaps; predecessors slated for archival per D1/L6); post-v1.0.0, recreate `/home/kimi/.agent` by cloning this repo incl. the host-ops adapter. `/home/kimi` is non-persistent — GitHub is canonical; until then the `senior-dev-stack` plugin v1.0.0 is the durable carrier. | accepted |
 | D29c | Pointer pattern: host-ops rules seeded as an ephemeral cache at `/home/kimi/.agent/hosts/kimi/KIMI_HOST_OPS.md` (OPS-K1..K8 + compact fallback); project instructions reference them via a ~591-char pointer (read-and-apply at session start; wipe fallback = this record / GitHub). | accepted — validated by re-wipe 2026-12-04 |
 | D30 | Restore predecessor processes lost in the consolidation: budget defaults (DOD-07), completion report (DOD-10), clarification format (COM-01), spec, behavioral-model, NFR/QA, and architecture-delta templates, canonical 16-artifact index, security baseline, data/API checklist, and a skill index in REGISTRY. **Open, owner decisions, not merged:** (a) license: predecessor content is MIT, repo headers say GPL-3.0; (b) personal data and byline in predecessor files; (c) two activation routers (state-based phase detection in master-entry-orchestrator vs the event trigger map) and the profile matrix; (d) feedback-loop and replan triggers are not mapped; (e) standards currency (WCAG 2.1 to 2.2, ISO 25010 edition, OWASP Top 10 edition), unverified here; (f) installer, CONTRIBUTING, and issue templates; (g) IDE shims for Cursor, Copilot, Windsurf: D24 forbids unverified shims. | accepted — partial; open items listed |
+| D31 | Relicense the repository from GPL-3.0 to MIT, starting with version 2.0.0. Supersedes the license decision in D21 and the license wording in D25. The MIT-licensed predecessor content (pro-skills, delegate-skills) now matches the repo license; ADMR content relicensed by its copyright holder, who chose this option. Releases 1.0.0 through 1.2.0 stay GPL-3.0 and are not changed. **Verify before publishing:** confirm no other contributor holds copyright in the ADMR content. | accepted |
 
 ## Launch settings
 
