@@ -2,6 +2,12 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## 2.4.3 — 2026-12-13
+
+Patch (verification record only):
+- Windsurf source adopted by owner decision: docs.devin.ai (docs.windsurf.com redirects there). Its page does not mention AGENTS.md, so the adapter note no longer relies on it for Windsurf (`adapters/hosts/README.md`, D42).
+- Cursor remains unverified.
+
 ## 2.4.2 — 2026-12-13
 
 Patch (verification record only):

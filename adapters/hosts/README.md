@@ -40,11 +40,11 @@ documentation on 2026-12-13 (D42):
 |---|---|---|---|
 | GitHub Copilot | `.github/copilot-instructions.md` (repository-wide); `.github/instructions/**/*.instructions.md` (path-specific) | Yes, on some surfaces only: VS Code Chat, cloud agent, code review, Copilot CLI. GitHub.com Copilot Chat is not listed. Precedence depends on the client. | [add repository instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions); [support reference](https://docs.github.com/en/copilot/reference/custom-instructions-support) |
 | Cursor | `.cursor/rules` (from an earlier search result; not re-verified) | **Unverified.** The docs URL redirects to another product's domain, and no page was read. | [cursor.com/docs/rules](https://cursor.com/docs/rules) (redirects) |
-| Windsurf | `.windsurf/rules/` and `global_rules.md`; each rule file is limited to 12,000 characters | **Unverified.** The page read does not mention AGENTS.md. | [memories and rules (Devin mirror)](https://docs.devin.ai/windsurf/plugins/cascade/memories), reached via the official site's redirect |
+| Windsurf | `.windsurf/rules` and `global_rules.md`; each rules file is limited to 12,000 characters | **Not documented.** The official docs (docs.devin.ai, adopted as Windsurf's source by owner decision, 2026-12-13) do not mention AGENTS.md. Not relied on. | [memories and rules](https://docs.devin.ai/windsurf/plugins/cascade/memories) |
 
 **Correction:** an earlier version of this note said all three read the root `AGENTS.md`. That was wrong for
-Cursor and Windsurf, and only partly right for Copilot. Re-verify Cursor and Windsurf on their official pages
-before relying on `AGENTS.md` with either host.
+Cursor and Windsurf, and only partly right for Copilot. Cursor is still unverified (its docs redirect to another domain). Windsurf's
+documentation does not mention `AGENTS.md`, so do not rely on it for Windsurf.
 
 ## Contributing an adapter
 
