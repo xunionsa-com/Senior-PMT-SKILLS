@@ -2,6 +2,15 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## 2.8.0 — 2026-12-14
+
+Minor (distribution; no rule or gate changed):
+- The repository is a Claude plugin marketplace: `.claude-plugin/marketplace.json` lists `senior-pmt-skills` (source `./plugins/senior-pmt-skills`), installable with `claude plugin marketplace add xunionsa-com/Senior-PMT-SKILLS` and `claude plugin install senior-pmt-skills@senior-pmt`.
+- The built plugin is committed at `plugins/senior-pmt-skills/`. 2.7.0 built it under `dist/`, which is git-ignored and not installable from the repository.
+- `bin/build_plugin.py --check` fails when the committed plugin differs from a fresh build. CI wiring is not added: the workflow file needs the `workflow` token scope (see `.github/workflows/validate.yml`).
+- Plugin manifest gains an `author` field.
+- Not verified: claude.ai upload of the zip; Codex plugin format; public directory listing (not done).
+
 ## 2.7.0 — 2026-12-13
 
 Minor (new distribution artifact; no rule or gate changed):
