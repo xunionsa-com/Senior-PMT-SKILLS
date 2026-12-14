@@ -2,6 +2,13 @@
 
 # Changelog — Senior-PMT-SKILLS
 
+## 2.9.0 — 2026-12-14
+
+Minor (plugin behaviour; no rule or gate changed):
+- The plugin applies its entry rules automatically: `hooks/hooks.json` runs a SessionStart hook (`hooks/session_start.py`, stdlib only) on startup, resume, clear and compact. The hook prints the entry skill as session context, capped at 9,500 characters.
+- `bin/plugin_session_start.py` is the source; `bin/build_plugin.py` copies it into the plugin.
+- Not verified: SessionStart wrapper text as seen by the model; `python3` on every Windows install (the hook fails open, printing an error to stderr, and does not block the session).
+
 ## 2.8.0 — 2026-12-14
 
 Minor (distribution; no rule or gate changed):

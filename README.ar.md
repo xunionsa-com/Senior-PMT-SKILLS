@@ -83,7 +83,7 @@ claude plugin install senior-pmt-skills@senior-pmt
 claude plugin list
 ```
 
-لإعادة بناء الإضافة بعد تغيير المصادر شغّل `python3 bin/build_plugin.py` ثم أودِع `plugins/senior-pmt-skills/`. الأمر `python3 bin/build_plugin.py --check` يفشل إذا كانت النسخة المودعة قديمة.
+بعد التثبيت تطبّق الإضافة قواعد المدخل تلقائياً عند بداية كل جلسة (عبر hook من نوع SessionStart، ويحتاج `python3` في مسار التنفيذ). لإعادة بناء الإضافة بعد تغيير المصادر شغّل `python3 bin/build_plugin.py` ثم أودِع `plugins/senior-pmt-skills/`. الأمر `python3 bin/build_plugin.py --check` يفشل إذا كانت النسخة المودعة قديمة.
 
 ## مسارات التبني حسب المضيف (D24)
 
