@@ -3,7 +3,8 @@
 """Build the Senior-PMT-SKILLS Claude plugin from the repository sources.
 
 Standard library only. Source of truth stays in core/, phases/ and ENTRY.md;
-this script only copies and renames. Output (default: dist/senior-pmt-skills/)
+this script only copies and renames. Output (default, committed:
+plugins/senior-pmt-skills/, the folder .claude-plugin/marketplace.json points to)
 
     .claude-plugin/plugin.json            manifest (name, version, description)
     skills/<lowercased-name>/SKILL.md     one folder per skill, folder == name
@@ -16,23 +17,28 @@ name. The repository keeps its uppercase names (SKILL-01 ...); only the built
 copy is renamed.
 
 Usage:
-    python3 bin/build_plugin.py                # build into dist/senior-pmt-skills/
-    python3 bin/build_plugin.py --zip          # also write dist/senior-pmt-skills-<version>.zip
-    python3 bin/build_plugin.py --out <dir>    # build somewhere else
+    python3 bin/build_plugin.py                # rebuild plugins/senior-pmt-skills/ (commit the result)
+    python3 bin/build_plugin.py --zip          # also write dist/senior-pmt-skills-<version>.zip (git-ignored)
+    python3 bin/build_plugin.py --check        # fail if the committed plugin differs from a fresh build
+    python3 bin/build_plugin.py --out <dir>    # build somewhere else (no --check)
 
-Exit code 0 on success, 1 on any validation failure.
+Exit code 0 on success, 1 on any validation failure or drift.
 """
 from __future__ import annotations
 
 import argparse
+import filecmp
 import json
 import re
 import shutil
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+COMMITTED = ROOT / "plugins" / "senior-pmt-skills"  # the folder marketplace.json points to
+MARKETPLACE = ROOT / ".claude-plugin" / "marketplace.json"
 NAME_RE = re.compile(r"^[a-z0-9-]{1,64}$")
 FM_RE = re.compile(r"\A---\r?\n(.*?)\r?\n---", re.S)
 NAME_LINE_RE = re.compile(r"^name:[ \t]*.*$", re.M)
@@ -78,6 +84,14 @@ def collect_skill_dirs() -> list[Path]:
     for phase in sorted((ROOT / "phases").glob("*")):
         dirs += sorted(p.parent for p in (phase / "skills").glob("*/SKILL.md"))
     return dirs
+
+
+def author_name() -> str:
+    """Read the author's name from the attribution line in ENTRY.md (single source)."""
+    m = re.search(r"Author:\s*(Eng\.[^\u2014\u00b7\n]+?)\s*[\u2014\u00b7]", (ROOT / "ENTRY.md").read_text(encoding="utf-8"))
+    if not m:
+        raise ValueError("ENTRY.md attribution line not found")
+    return m.group(1).strip()
 
 
 def build(out: Path, make_zip: bool) -> int:
@@ -140,6 +154,7 @@ def build(out: Path, make_zip: bool) -> int:
     manifest = {
         "name": PLUGIN_NAME,
         "version": version,
+        "author": {"name": author_name()},
         "description": "Goal-driven software engineering methodology (Senior-PMT-SKILLS): phase skills for requirements, architecture, implementation, testing, security, release and operations.",
     }
     (out / ".claude-plugin" / "plugin.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -155,6 +170,21 @@ def build(out: Path, make_zip: bool) -> int:
             fail(errors, f"folder '{skill_dir.name}' does not match skill name '{name}'")
     json.loads((out / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
 
+    # The marketplace entry must point at this plugin and carry the same name and version.
+    try:
+        mkt = json.loads(MARKETPLACE.read_text(encoding="utf-8"))
+        entries = [p for p in mkt.get("plugins", []) if p.get("name") == PLUGIN_NAME]
+        if len(entries) != 1:
+            fail(errors, f"marketplace.json must list plugin '{PLUGIN_NAME}' exactly once")
+        else:
+            src = (ROOT / entries[0]["source"]).resolve()
+            if src != COMMITTED.resolve() and out == COMMITTED.resolve():
+                fail(errors, f"marketplace.json source {entries[0]['source']} is not plugins/{PLUGIN_NAME}")
+            if entries[0].get("version") != version:
+                fail(errors, f"marketplace.json plugin version {entries[0].get('version')} != VERSION {version}")
+    except (OSError, ValueError, KeyError) as exc:
+        fail(errors, f"marketplace.json unreadable: {exc}")
+
     if errors:
         for e in errors:
             print(f"ERROR: {e}", file=sys.stderr)
@@ -164,22 +194,53 @@ def build(out: Path, make_zip: bool) -> int:
     print(f"built {built} skills (+ entry skill) into {out} — plugin {PLUGIN_NAME} {version}")
 
     if make_zip:
-        zpath = out.parent / f"{PLUGIN_NAME}-{version}.zip"
+        dist = ROOT / "dist"
+        dist.mkdir(exist_ok=True)
+        zpath = dist / f"{PLUGIN_NAME}-{version}.zip"
         if zpath.exists():
             zpath.unlink()
         with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as zf:
             for f in sorted(out.rglob("*")):
                 if f.is_file():
-                    zf.write(f, f.relative_to(out.parent).as_posix())
+                    zf.write(f, Path(PLUGIN_NAME, f.relative_to(out)).as_posix())
         print(f"zip written: {zpath}")
     return 0
 
 
+def trees_equal(a: Path, b: Path) -> bool:
+    def files(root: Path) -> dict[str, bytes]:
+        return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+    return files(a) == files(b)
+
+
+def check() -> int:
+    """Rebuild into a temp folder and compare with the committed plugin."""
+    tmp = Path(tempfile.mkdtemp(prefix="senior-pmt-plugin-check-"))
+    try:
+        fresh = tmp / PLUGIN_NAME
+        rc = build(fresh, make_zip=False)
+        if rc != 0:
+            return rc
+        if not COMMITTED.exists():
+            print(f"ERROR: {COMMITTED} is missing; run bin/build_plugin.py and commit it", file=sys.stderr)
+            return 1
+        if not trees_equal(fresh, COMMITTED):
+            print(f"ERROR: {COMMITTED.relative_to(ROOT)} differs from a fresh build; run bin/build_plugin.py and commit", file=sys.stderr)
+            return 1
+        print(f"committed plugin matches a fresh build ({COMMITTED.relative_to(ROOT)})")
+        return 0
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", default=str(ROOT / "dist" / PLUGIN_NAME), help="output folder")
-    ap.add_argument("--zip", action="store_true", help="also write a zip next to the output folder")
+    ap.add_argument("--out", default=str(COMMITTED), help="output folder (default: the committed plugin)")
+    ap.add_argument("--zip", action="store_true", help="also write dist/senior-pmt-skills-<version>.zip")
+    ap.add_argument("--check", action="store_true", help="fail if the committed plugin differs from a fresh build")
     args = ap.parse_args()
+    if args.check:
+        return check()
     return build(Path(args.out).resolve(), args.zip)
 
 

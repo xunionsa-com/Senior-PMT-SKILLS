@@ -73,6 +73,18 @@ python3 validators/validate.py --self-test
 python3 bin/render_goal_prompt.py --check
 ```
 
+## التثبيت كإضافة (plugin) في Claude
+
+المستودع سوق إضافات لـClaude (marketplace) يسرد إضافة واحدة هي `senior-pmt-skills`، وتضم المهارة الرئيسية و32 مهارة للمراحل.
+
+```bash
+claude plugin marketplace add xunionsa-com/Senior-PMT-SKILLS
+claude plugin install senior-pmt-skills@senior-pmt
+claude plugin list
+```
+
+لإعادة بناء الإضافة بعد تغيير المصادر شغّل `python3 bin/build_plugin.py` ثم أودِع `plugins/senior-pmt-skills/`. الأمر `python3 bin/build_plugin.py --check` يفشل إذا كانت النسخة المودعة قديمة.
+
 ## مسارات التبني حسب المضيف (D24)
 
 | المستوى | المحتوى | المضيفون |

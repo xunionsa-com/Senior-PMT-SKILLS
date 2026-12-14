@@ -78,6 +78,18 @@ python3 validators/validate.py --self-test
 python3 bin/render_goal_prompt.py --check
 ```
 
+## Install as a Claude plugin
+
+The repository is a Claude plugin marketplace that lists one plugin, `senior-pmt-skills` (the entry skill plus 32 phase skills).
+
+```bash
+claude plugin marketplace add xunionsa-com/Senior-PMT-SKILLS
+claude plugin install senior-pmt-skills@senior-pmt
+claude plugin list
+```
+
+To rebuild the plugin after changing the sources, run `python3 bin/build_plugin.py`, then commit `plugins/senior-pmt-skills/`. `python3 bin/build_plugin.py --check` fails if the committed copy is out of date.
+
 ## Adoption paths per AI host (D24)
 
 | Tier | What | Hosts |
