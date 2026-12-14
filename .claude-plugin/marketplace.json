@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Senior-PMT-SKILLS: goal-driven software engineering methodology, delivered as phase skills.",
-    "version": "2.8.0"
+    "version": "2.9.0"
   },
   "plugins": [
     {
       "name": "senior-pmt-skills",
       "source": "./plugins/senior-pmt-skills",
       "description": "Goal-driven software engineering methodology: requirements, architecture, implementation, testing, security, release and operations skills, with the entry skill that sets the startup order.",
-      "version": "2.8.0",
+      "version": "2.9.0",
       "category": "development"
     }
   ]

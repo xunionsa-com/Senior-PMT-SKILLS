@@ -88,7 +88,7 @@ claude plugin install senior-pmt-skills@senior-pmt
 claude plugin list
 ```
 
-To rebuild the plugin after changing the sources, run `python3 bin/build_plugin.py`, then commit `plugins/senior-pmt-skills/`. `python3 bin/build_plugin.py --check` fails if the committed copy is out of date.
+Once installed, the plugin applies the entry rules automatically at the start of each session (a SessionStart hook; it needs `python3` on your PATH). To rebuild the plugin after changing the sources, run `python3 bin/build_plugin.py`, then commit `plugins/senior-pmt-skills/`. `python3 bin/build_plugin.py --check` fails if the committed copy is out of date.
 
 ## Adoption paths per AI host (D24)
 

@@ -151,6 +151,30 @@ def build(out: Path, make_zip: bool) -> int:
         shutil.copy2(src, entry_dir / "reference" / src.name)
     built += 1
 
+    # SessionStart hook: applies the entry rules automatically in every session.
+    hooks_dir = out / "hooks"
+    hooks_dir.mkdir()
+    shutil.copy2(ROOT / "bin" / "plugin_session_start.py", hooks_dir / "session_start.py")
+    hooks_cfg = {
+        "description": "Applies the Senior-PMT-SKILLS entry rules at the start of each session.",
+        "hooks": {
+            "SessionStart": [
+                {
+                    "matcher": "startup|resume|clear|compact",
+                    "hooks": [
+                        {
+                            "type": "command",
+                            "command": "python3",
+                            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/session_start.py"],
+                            "timeout": 10,
+                        }
+                    ],
+                }
+            ]
+        },
+    }
+    (hooks_dir / "hooks.json").write_text(json.dumps(hooks_cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
     manifest = {
         "name": PLUGIN_NAME,
         "version": version,
@@ -169,6 +193,7 @@ def build(out: Path, make_zip: bool) -> int:
         if name != skill_dir.name:
             fail(errors, f"folder '{skill_dir.name}' does not match skill name '{name}'")
     json.loads((out / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    json.loads((out / "hooks" / "hooks.json").read_text(encoding="utf-8"))
 
     # The marketplace entry must point at this plugin and carry the same name and version.
     try:
