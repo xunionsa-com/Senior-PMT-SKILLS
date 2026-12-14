@@ -209,7 +209,8 @@ def build(out: Path, make_zip: bool) -> int:
 
 def trees_equal(a: Path, b: Path) -> bool:
     def files(root: Path) -> dict[str, bytes]:
-        return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+        # Compare with line endings normalised: a Windows checkout may hold CRLF while the index holds LF.
+        return {p.relative_to(root).as_posix(): p.read_bytes().replace(b"\r\n", b"\n") for p in root.rglob("*") if p.is_file()}
     return files(a) == files(b)
 
 
